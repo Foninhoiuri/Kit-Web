@@ -38,6 +38,7 @@
       ],
       "resumo": "Skills tiradas de livros de referência: ux-heuristics (Krug e Nielsen, severidade, dark patterns, WCAG), refactoring-ui (hierarquia, espaçamento, cor), web-typography, design-everyday-things (affordance, feedback, erros), microinteractions, top-design, lean-ux.",
       "cuidado": "Instalar no Claude Code: /plugin marketplace add wondelai/skills e /plugin install ux-design@wondelai-skills. Outras IAs: npx skills add wondelai/skills/ux-heuristics --global (uma por skill).",
+      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -60,6 +61,7 @@
       ],
       "resumo": "Jornadas guiadas que orquestram várias skills em ordem: create-website, create-app, improve-website, improve-app, conversion-optimization.",
       "cuidado": "Use como checagem de processo junto com o roteiro do Kit Web, não no lugar dele. Instalar: /plugin install metaskills@wondelai-skills (Claude) ou npx skills add wondelai/skills/create-website --global.",
+      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -83,6 +85,7 @@
       ],
       "resumo": "195 princípios de UX/UI com base em pesquisa, em 6 partes (fundamentos, princípios centrais, design system, padrões, interfaces de IA, excelência). Skills: vibe-coding-advisor (antes de gerar componente), uxui-evaluator e interface-auditor (depois), ai-interface-reviewer.",
       "cuidado": "Grátis sem chave (inferência do modelo) e MCP grátis @uxuiprinciples/mcp-server. Códigos, citações e flow-checker exigem a biblioteca paga (US$ 59/ano) e a chave UXUI_API_KEY só em variável de ambiente.",
+      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -103,6 +106,7 @@
       ],
       "resumo": "As leis de UX de Jon Yablonski (Hick, Fitts, Jakob, Miller, Tesler, Von Restorff, efeito estético-usabilidade...), cada uma com explicação e origem.",
       "cuidado": "Consulta e base de raciocínio. A licença não permite copiar nem adaptar o texto: cite a lei pelo nome e escreva com as próprias palavras.",
+      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -125,6 +129,7 @@
       ],
       "resumo": "Checklists de boas práticas por página (login, preços, 404...), componente (botão, formulário, tabela...), fluxo e marca. Serve para conferir cada tela e não esquecer nada.",
       "cuidado": "Use na hora de construir e na revisão final: abra o checklist da página ou componente e confira item por item.",
+      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -148,7 +153,8 @@
         "svg"
       ],
       "resumo": "Motor de animação em JS puro: timelines, SVG, texto, rolagem. Serve em qualquer stack.",
-      "cuidado": ""
+      "cuidado": "",
+      "em_uso": false
     },
     {
       "id": "motion",
@@ -171,7 +177,8 @@
         "svg"
       ],
       "resumo": "Padrão de animação no React (whileInView, useScroll, layout). Parte da stack padrão.",
-      "cuidado": "Exemplos e componentes do Motion+ são pagos."
+      "cuidado": "Exemplos e componentes do Motion+ são pagos.",
+      "em_uso": true
     },
     {
       "id": "transitions-dev",
@@ -192,7 +199,8 @@
         "skill"
       ],
       "resumo": "Biblioteca de transições de UI, builder com agente, Motion Skill e MCP para o agente de código.",
-      "cuidado": "Builder e parte da biblioteca exigem Pro."
+      "cuidado": "Builder e parte da biblioteca exigem Pro.",
+      "em_uso": false
     },
     {
       "id": "shadcn-ui",
@@ -216,7 +224,8 @@
         "dashboard"
       ],
       "resumo": "Base de componentes copiados para o projeto (Radix/Base UI + Tailwind). Base padrão da stack.",
-      "cuidado": ""
+      "cuidado": "",
+      "em_uso": true
     },
     {
       "id": "shadcn-io",
@@ -241,7 +250,8 @@
         "blocos"
       ],
       "resumo": "Catálogo não oficial sobre o shadcn: botões animados, efeitos de texto, fundos, shaders, blocos.",
-      "cuidado": "Blocos e templates via Pro; não é o shadcn oficial."
+      "cuidado": "Blocos e templates via Pro; não é o shadcn oficial.",
+      "em_uso": false
     },
     {
       "id": "aceternity",
@@ -267,7 +277,8 @@
         "glass"
       ],
       "resumo": "Componentes de impacto: spotlight, cards 3D, paralaxe, revelação ao rolar, fundos animados.",
-      "cuidado": "Templates e blocos Pro são pagos. Fácil de exagerar: um por tela."
+      "cuidado": "Templates e blocos Pro são pagos. Fácil de exagerar: um por tela.",
+      "em_uso": false
     },
     {
       "id": "magicui",
@@ -292,7 +303,8 @@
         "landing"
       ],
       "resumo": "Animações de landing page: grade bento, marquee, texto com desfoque, números animados.",
-      "cuidado": "Templates Pro pagos."
+      "cuidado": "Templates Pro pagos.",
+      "em_uso": false
     },
     {
       "id": "reactbits",
@@ -304,8 +316,8 @@
         "tailwind",
         "css"
       ],
-      "acesso": "gratis",
-      "licenca": "MIT + Commons Clause",
+      "acesso": "gratis+pro",
+      "licenca": "MIT + Commons Clause (grátis); Pro US$ 129 a 349 único",
       "tags": [
         "background",
         "texto",
@@ -319,7 +331,8 @@
         "glass"
       ],
       "resumo": "Fundos elegantes, efeitos de texto e cursor, versões em CSS e Tailwind. Tem GlassSurface (vidro com refração).",
-      "cuidado": "Pode usar no site do cliente; não pode vender os componentes em si (kit, template, biblioteca)."
+      "cuidado": "Grátis: pode usar no site do cliente; não pode vender os componentes em si (kit, template, biblioteca). React Bits Pro (componentes, blocos, templates) é pago.",
+      "em_uso": false
     },
     {
       "id": "inspira-ui",
@@ -342,7 +355,8 @@
         "particulas"
       ],
       "resumo": "Equivalente Vue/Nuxt de Aceternity e Magic UI.",
-      "cuidado": ""
+      "cuidado": "",
+      "em_uso": false
     },
     {
       "id": "hextaui",
@@ -354,7 +368,7 @@
         "tailwind"
       ],
       "acesso": "gratis+pro",
-      "licenca": "gratuitos abertos; Pro US$ 79 único",
+      "licenca": "gratuitos abertos; Pro Solo US$ 79 / Team US$ 249 único",
       "tags": [
         "ai-chat",
         "blocos",
@@ -363,7 +377,8 @@
         "base"
       ],
       "resumo": "Extensão do shadcn com foco em interface de chat de IA (streaming, tool calls, voz).",
-      "cuidado": "Blocos de chat Pro pagos."
+      "cuidado": "Blocos de chat Pro pagos.",
+      "em_uso": false
     },
     {
       "id": "untitledui",
@@ -385,7 +400,8 @@
         "saas"
       ],
       "resumo": "Sistema de design sóbrio e completo, bom para SaaS e painel.",
-      "cuidado": "Boa parte dos componentes e o Figma completo são PRO."
+      "cuidado": "Boa parte dos componentes e o Figma completo são PRO.",
+      "em_uso": false
     },
     {
       "id": "heroui",
@@ -407,7 +423,8 @@
         "navegacao"
       ],
       "resumo": "Biblioteca completa (ex-NextUI), acabamento polido, temas prontos.",
-      "cuidado": "Não misturar com shadcn no mesmo projeto."
+      "cuidado": "Não misturar com shadcn no mesmo projeto.",
+      "em_uso": false
     },
     {
       "id": "heroui-pro",
@@ -427,7 +444,8 @@
         "saas"
       ],
       "resumo": "Blocos e templates pagos sobre o HeroUI.",
-      "cuidado": "Pago: só com licença comprada."
+      "cuidado": "Pago: só com licença comprada.",
+      "em_uso": false
     },
     {
       "id": "daisyui",
@@ -450,7 +468,8 @@
         "navegacao"
       ],
       "resumo": "Plugin Tailwind com classes prontas; funciona sem React (HTML puro, Vue, Svelte).",
-      "cuidado": ""
+      "cuidado": "",
+      "em_uso": false
     },
     {
       "id": "kokonutui",
@@ -471,7 +490,8 @@
         "micro-interacao"
       ],
       "resumo": "Componentes para apps de IA: chat, agentes, inputs e cards.",
-      "cuidado": "Templates Pro pagos."
+      "cuidado": "Pro (150+ componentes) e templates (US$ 49 a 59 cada) pagos em kokonutui.pro.",
+      "em_uso": false
     },
     {
       "id": "codedvisuals",
@@ -481,8 +501,8 @@
       "stack": [
         "react"
       ],
-      "acesso": "conferir",
-      "licenca": "conferir",
+      "acesso": "pago",
+      "licenca": "proprietária; Solo US$ 99 / Team US$ 299 único (promo até 1/12: 59 / 239)",
       "tags": [
         "hero",
         "bento",
@@ -492,7 +512,8 @@
         "ilustracao"
       ],
       "resumo": "Visuais de interface prontos para ilustrar cards e heros (chat, calendário, gráficos, pagamentos). Tem docs para IA.",
-      "cuidado": "Licença não conferida."
+      "cuidado": "Pago: só referência, recrie limpo. Instalação exige compra e login.",
+      "em_uso": false
     },
     {
       "id": "cult-ui",
@@ -515,7 +536,8 @@
         "blocos"
       ],
       "resumo": "154 componentes animados sobre shadcn, todos grátis; padrões de AI SDK.",
-      "cuidado": "Blocos e Cult Pro à parte."
+      "cuidado": "Blocos e Cult Pro à parte.",
+      "em_uso": false
     },
     {
       "id": "skiper-ui",
@@ -528,7 +550,7 @@
         "motion"
       ],
       "acesso": "gratis+pro",
-      "licenca": "gratuitos livres; Premium US$ 129 único",
+      "licenca": "gratuitos com atribuição ao Skiper UI; Premium US$ 129 único",
       "tags": [
         "micro-interacao",
         "cards",
@@ -537,7 +559,8 @@
         "navegacao"
       ],
       "resumo": "Componentes autorais com animação caprichada.",
-      "cuidado": "106+ componentes Premium pagos; conferir quais são grátis."
+      "cuidado": "Plano grátis exige atribuição. O site não mostra por item o que é Premium (106+ pagos).",
+      "em_uso": false
     },
     {
       "id": "originkit",
@@ -547,14 +570,15 @@
       "stack": [
         "react"
       ],
-      "acesso": "conferir",
-      "licenca": "conferir",
+      "acesso": "freemium",
+      "licenca": "proprietária: uso comercial sem atribuição; proibido redistribuir em kits ou templates",
       "tags": [
         "cards",
         "micro-interacao"
       ],
-      "resumo": "Coleção de componentes (página carrega por JS; não conferida).",
-      "cuidado": "Licença e preço não conferidos."
+      "resumo": "813 componentes, 92 seções e itens funcionais em React; navegar é grátis, copiar exige conta.",
+      "cuidado": "Grátis: 3 componentes e 3 seções por dia, sem templates. Pro US$ 79/ano, Ultimate US$ 99/ano.",
+      "em_uso": false
     },
     {
       "id": "freefrontend",
@@ -578,7 +602,8 @@
         "formulario"
       ],
       "resumo": "Milhares de demos em HTML/CSS/JS organizadas por tipo.",
-      "cuidado": "Cada demo tem autor e licença próprios; conferir no CodePen de origem."
+      "cuidado": "Cada demo tem autor e licença próprios; conferir no CodePen de origem.",
+      "em_uso": false
     },
     {
       "id": "bencho",
@@ -588,8 +613,8 @@
       "stack": [
         "react"
       ],
-      "acesso": "conferir",
-      "licenca": "conferir",
+      "acesso": "gratis+pro",
+      "licenca": "grátis MIT (43 blocos); Pro € 99/ano (148 blocos, sem revenda)",
       "tags": [
         "micro-interacao",
         "grafico",
@@ -597,7 +622,8 @@
         "cards"
       ],
       "resumo": "Micro-interações React para agentes: segurar para apagar, tooltip líquido, gráfico 3D, mapa de assentos.",
-      "cuidado": "Licença não conferida."
+      "cuidado": "148 dos 191 blocos são Pro. Tem também 182 sons de UI.",
+      "em_uso": false
     },
     {
       "id": "aura-build",
@@ -609,7 +635,7 @@
         "tailwind"
       ],
       "acesso": "freemium",
-      "licenca": "conferir",
+      "licenca": "Free só uso pessoal; uso comercial exige plano (Pro US$ 250/ano)",
       "tags": [
         "landing",
         "hero",
@@ -617,7 +643,8 @@
         "blocos"
       ],
       "resumo": "Gerador de landing pages por IA com biblioteca de componentes da comunidade.",
-      "cuidado": "Plano pago para exportar à vontade."
+      "cuidado": "Free é só para uso pessoal (2 páginas por projeto): projeto de cliente exige plano pago.",
+      "em_uso": false
     },
     {
       "id": "21st-dev",
@@ -640,7 +667,8 @@
         "mcp"
       ],
       "resumo": "Registro gigante de componentes shadcn da comunidade, instalação por CLI e MCP (Magic) para gerar.",
-      "cuidado": "Cada componente tem autor e licença; MCP Magic tem limite grátis."
+      "cuidado": "Cada componente tem autor e licença; MCP Magic tem limite grátis.",
+      "em_uso": false
     },
     {
       "id": "shadcnblocks",
@@ -661,7 +689,8 @@
         "landing"
       ],
       "resumo": "Seções prontas de landing page sobre shadcn.",
-      "cuidado": "Maioria dos blocos é paga."
+      "cuidado": "Maioria dos blocos é paga: Pro US$ 149 vitalício libera 3.334+ de 3.503 blocos (grátis estimados em ~170).",
+      "em_uso": false
     },
     {
       "id": "tailwind-plus",
@@ -683,7 +712,8 @@
         "base"
       ],
       "resumo": "Componentes e templates oficiais do Tailwind.",
-      "cuidado": "Pago."
+      "cuidado": "Pago: US$ 149 por pacote ou US$ 299 tudo, único (preço de 2025; o site pede login).",
+      "em_uso": false
     },
     {
       "id": "shaders",
@@ -704,7 +734,8 @@
         "efeito"
       ],
       "resumo": "200+ componentes de shader (aurora, blob, ascii, desfoques, texturas).",
-      "cuidado": "1.000+ shaders e prompts de seção só no Pro."
+      "cuidado": "1.000+ shaders e prompts de seção só no Pro.",
+      "em_uso": false
     },
     {
       "id": "shaders-pro",
@@ -724,7 +755,8 @@
         "hero"
       ],
       "resumo": "Biblioteca paga do Shaders, com prompts de seção para o agente.",
-      "cuidado": "US$ 10/mês."
+      "cuidado": "US$ 10/mês.",
+      "em_uso": false
     },
     {
       "id": "tsparticles",
@@ -743,7 +775,8 @@
         "intro"
       ],
       "resumo": "Partículas e confete configuráveis, sucessor do particles.js.",
-      "cuidado": "Pesa no celular; limite a contagem."
+      "cuidado": "Pesa no celular; limite a contagem.",
+      "em_uso": false
     },
     {
       "id": "bklit",
@@ -760,7 +793,8 @@
         "dashboard"
       ],
       "resumo": "235 gráficos com acabamento de design, estúdio de gráficos e exportação em vídeo.",
-      "cuidado": "Não usar o Studio sem ler a LICENSE-STUDIO.md."
+      "cuidado": "Não usar o Studio sem ler a LICENSE-STUDIO.md.",
+      "em_uso": false
     },
     {
       "id": "recharts",
@@ -777,7 +811,8 @@
         "dashboard"
       ],
       "resumo": "Gráficos React; parte da stack padrão.",
-      "cuidado": ""
+      "cuidado": "",
+      "em_uso": true
     },
     {
       "id": "dribbble",
@@ -796,7 +831,8 @@
         "mobile"
       ],
       "resumo": "Conceitos visuais de designers; ótimo para direção, nem sempre realista.",
-      "cuidado": "Muito conceito que não vira produto; confirme com sites reais."
+      "cuidado": "Muito conceito que não vira produto; confirme com sites reais.",
+      "em_uso": false
     },
     {
       "id": "uxpeak",
@@ -814,7 +850,8 @@
         "processo"
       ],
       "resumo": "Vídeos sobre processo e decisões de UI/UX.",
-      "cuidado": ""
+      "cuidado": "",
+      "em_uso": false
     },
     {
       "id": "mobbin",
@@ -833,7 +870,8 @@
         "app"
       ],
       "resumo": "Telas e fluxos reais de apps (iOS, Android, web).",
-      "cuidado": "Acesso completo pago."
+      "cuidado": "Acesso completo pago.",
+      "em_uso": false
     },
     {
       "id": "webdesigninspiration",
@@ -850,7 +888,8 @@
         "landing"
       ],
       "resumo": "Galeria de sites com bom design.",
-      "cuidado": ""
+      "cuidado": "",
+      "em_uso": false
     },
     {
       "id": "refero",
@@ -870,7 +909,8 @@
         "landing"
       ],
       "resumo": "Telas reais de produtos web pesquisáveis por padrão (onboarding, preços, tabelas).",
-      "cuidado": "Busca completa paga."
+      "cuidado": "Busca completa paga.",
+      "em_uso": false
     },
     {
       "id": "onepagelove",
@@ -888,7 +928,8 @@
         "portfolio"
       ],
       "resumo": "Sites de uma página só.",
-      "cuidado": ""
+      "cuidado": "",
+      "em_uso": false
     },
     {
       "id": "saaslandingpage",
@@ -907,7 +948,8 @@
         "pricing"
       ],
       "resumo": "Landing pages de SaaS reais, separadas por seção.",
-      "cuidado": ""
+      "cuidado": "",
+      "em_uso": false
     },
     {
       "id": "recent-design",
@@ -927,7 +969,8 @@
         "icones"
       ],
       "resumo": "Sites, vídeos de lançamento, imagens OG, ícones de app e skills recentes.",
-      "cuidado": ""
+      "cuidado": "",
+      "em_uso": false
     },
     {
       "id": "godly",
@@ -945,7 +988,8 @@
         "animacao"
       ],
       "resumo": "Sites premiados com vídeo do movimento.",
-      "cuidado": ""
+      "cuidado": "",
+      "em_uso": false
     },
     {
       "id": "getdesign-md",
@@ -964,7 +1008,8 @@
         "cores"
       ],
       "resumo": "Arquivos DESIGN.md prontos para dar à IA um sistema de design.",
-      "cuidado": "Inspirados em marcas reais: não copie a identidade de terceiros no cliente."
+      "cuidado": "Inspirados em marcas reais: não copie a identidade de terceiros no cliente.",
+      "em_uso": false
     },
     {
       "id": "refero-styles",
@@ -983,7 +1028,8 @@
         "cores"
       ],
       "resumo": "Estilos extraídos de sites reais em formato para agente.",
-      "cuidado": "Mesmo cuidado com marca de terceiros."
+      "cuidado": "Mesmo cuidado com marca de terceiros.",
+      "em_uso": false
     },
     {
       "id": "tasteskill",
@@ -1002,7 +1048,8 @@
         "qualidade"
       ],
       "resumo": "Skill que dá gosto de design ao agente: seis passos, checagens e biblioteca de referência.",
-      "cuidado": "Só site de empresa; em app, painel ou ferramenta as regras dela atrapalham."
+      "cuidado": "Só site de empresa; em app, painel ou ferramenta as regras dela atrapalham.",
+      "em_uso": false
     },
     {
       "id": "impeccable",
@@ -1022,7 +1069,8 @@
         "acessibilidade"
       ],
       "resumo": "Skill de crítica e polimento de interface; instalável no Claude Code.",
-      "cuidado": ""
+      "cuidado": "",
+      "em_uso": true
     },
     {
       "id": "reanimate",
@@ -1041,7 +1089,8 @@
         "copiar-efeito"
       ],
       "resumo": "Skill do Claude Code: aponta uma animação de outro site e ela recria no seu código, comparando o movimento.",
-      "cuidado": "Recriar a ideia, não copiar a marca. Instalar: npx skills add NiazMorshed2007/reanimate -g."
+      "cuidado": "Recriar a ideia, não copiar a marca. Instalar: npx skills add NiazMorshed2007/reanimate -g.",
+      "em_uso": false
     },
     {
       "id": "higgsfield",
@@ -1059,7 +1108,8 @@
         "mcp"
       ],
       "resumo": "Vídeo e imagem por IA (tem MCP); bom para hero em vídeo.",
-      "cuidado": "Pago por crédito."
+      "cuidado": "Pago por crédito.",
+      "em_uso": false
     },
     {
       "id": "designkit",
@@ -1078,7 +1128,8 @@
         "produto"
       ],
       "resumo": "Fotos de produto, vídeos de marketing e posts por IA.",
-      "cuidado": "Pro pago."
+      "cuidado": "Pro pago.",
+      "em_uso": false
     },
     {
       "id": "buzzy",
@@ -1097,7 +1148,8 @@
         "anuncio"
       ],
       "resumo": "Agregador de modelos de vídeo e imagem (Kling, Sora, Nano Banana) com MCP e skills.",
-      "cuidado": "Pago por crédito."
+      "cuidado": "Pago por crédito.",
+      "em_uso": false
     },
     {
       "id": "v0",
@@ -1116,7 +1168,8 @@
         "ia"
       ],
       "resumo": "Gera telas React/shadcn a partir de texto; bom para rascunho rápido.",
-      "cuidado": "Resultado com cara de IA se não houver direção visual."
+      "cuidado": "Resultado com cara de IA se não houver direção visual.",
+      "em_uso": false
     },
     {
       "id": "clerk",
@@ -1136,7 +1189,8 @@
         "usuarios"
       ],
       "resumo": "Login e gestão de usuários prontos, com componentes.",
-      "cuidado": "Chaves só em variável de ambiente; custo sobe por usuário ativo."
+      "cuidado": "Chaves só em variável de ambiente; custo sobe por usuário ativo.",
+      "em_uso": false
     },
     {
       "id": "lucide",
@@ -1152,7 +1206,8 @@
         "icones"
       ],
       "resumo": "Ícones padrão da stack (lucide-react).",
-      "cuidado": ""
+      "cuidado": "",
+      "em_uso": true
     },
     {
       "id": "multiplewindow3d",
@@ -1171,7 +1226,8 @@
         "janelas"
       ],
       "resumo": "Cena three.js que continua entre várias janelas do navegador, sincronizadas por localStorage.",
-      "cuidado": "Truque de demo; não é componente pronto."
+      "cuidado": "Truque de demo; não é componente pronto.",
+      "em_uso": false
     },
     {
       "id": "igloo-inc",
@@ -1192,7 +1248,8 @@
         "webgl"
       ],
       "resumo": "Site premiado: intro em tempo real em que cristais e partículas constroem o ícone, cenas 3D conduzidas pelo scroll (Three.js, GSAP, shaders).",
-      "cuidado": "Os 'recreations' no GitHub são cópia por engenharia reversa de site proprietário: estude a técnica, não copie."
+      "cuidado": "Os 'recreations' no GitHub são cópia por engenharia reversa de site proprietário: estude a técnica, não copie.",
+      "em_uso": false
     },
     {
       "id": "threejs",
@@ -1213,7 +1270,8 @@
         "webgl"
       ],
       "resumo": "Base do 3D na web: cenas, partículas, shaders. Por trás de intros como a do Igloo Inc.",
-      "cuidado": "Pesado no celular: tenha versão leve e respeite prefers-reduced-motion."
+      "cuidado": "Pesado no celular: tenha versão leve e respeite prefers-reduced-motion.",
+      "em_uso": false
     },
     {
       "id": "r3f",
@@ -1233,7 +1291,8 @@
         "webgl"
       ],
       "resumo": "Three.js em componentes React, com o ecossistema drei para atalhos.",
-      "cuidado": "Mesmo cuidado de desempenho do Three.js."
+      "cuidado": "Mesmo cuidado de desempenho do Three.js.",
+      "em_uso": false
     },
     {
       "id": "gsap",
@@ -1254,7 +1313,8 @@
         "timeline"
       ],
       "resumo": "Timelines precisas, ScrollTrigger, DrawSVG, MorphSVG e SplitText; padrão de sites premiados.",
-      "cuidado": "Licença própria, não MIT: grátis, mas proíbe usar em ferramenta concorrente do Webflow."
+      "cuidado": "Licença própria, não MIT: grátis, mas proíbe usar em ferramenta concorrente do Webflow.",
+      "em_uso": false
     },
     {
       "id": "spline",
@@ -1275,7 +1335,8 @@
         "animacao"
       ],
       "resumo": "Modelagem e animação 3D no navegador, rápida e visual; opção para projetos pagos (o plano pago libera exportação e uso comercial sem marca). Exporta para React (react-spline) ou glTF.",
-      "cuidado": "Usar em projeto pago, com o custo do plano repassado. Runtime da Spline pesa; para controle fino, exportar glTF e montar no Three.js/R3F."
+      "cuidado": "Usar em projeto pago, com o custo do plano repassado. Runtime da Spline pesa; para controle fino, exportar glTF e montar no Three.js/R3F.",
+      "em_uso": false
     },
     {
       "id": "blender",
@@ -1292,7 +1353,8 @@
         "modelo"
       ],
       "resumo": "Padrão do kit para modelagem 3D, só quando o projeto tiver 3D (o dia a dia é com componentes React): modelagem, materiais e animação; exportar glTF com Draco.",
-      "cuidado": "Curva de aprendizado maior; manter poucos polígonos e texturas KTX2."
+      "cuidado": "Curva de aprendizado maior; manter poucos polígonos e texturas KTX2.",
+      "em_uso": false
     },
     {
       "id": "polyhaven",
@@ -1311,7 +1373,8 @@
         "modelo"
       ],
       "resumo": "HDRIs, texturas e modelos CC0: iluminação realista para vidro e metal.",
-      "cuidado": "Servir o HDRI do próprio site (não depender de CDN); usar resolução baixa (1k) na web."
+      "cuidado": "Servir o HDRI do próprio site (não depender de CDN); usar resolução baixa (1k) na web.",
+      "em_uso": false
     },
     {
       "id": "sketchfab",
@@ -1328,7 +1391,8 @@
         "modelo"
       ],
       "resumo": "Grande banco de modelos 3D baixáveis em glTF.",
-      "cuidado": "Licença por modelo: CC-BY exige crédito; conferir antes de usar em cliente."
+      "cuidado": "Licença por modelo: CC-BY exige crédito; conferir antes de usar em cliente.",
+      "em_uso": false
     },
     {
       "id": "logo-design",
@@ -1350,6 +1414,7 @@
       ],
       "resumo": "Skill que cria, critica e refaz logos e identidade visual: briefing, conceitos, SVG editável, testes e kit de favicon e ícones; traz 1.432 logos de referência.",
       "cuidado": "Parar no ponto de checagem e mostrar os conceitos antes do kit completo. No Jarvis é a skill jarvis-logo (cópia em Anexos/Skills/logo-design). Em outro ambiente: clonar o repositório.",
+      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -1370,6 +1435,7 @@
       ],
       "resumo": "Auditoria de acessibilidade WCAG 2.1 AA: contraste, teclado, leitor de tela, alvos de toque.",
       "cuidado": "Plugin design do Claude (knowledge-work-plugins). Roda depois do estudo das referências, como revisão.",
+      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -1390,6 +1456,7 @@
       ],
       "resumo": "Crítica estruturada de tela ou mock: usabilidade, hierarquia visual, consistência.",
       "cuidado": "Plugin design do Claude (knowledge-work-plugins). Roda depois do estudo das referências, como revisão.",
+      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -1410,6 +1477,7 @@
       ],
       "resumo": "Audita e documenta design system: tokens, componentes, padrões e lacunas.",
       "cuidado": "Plugin design do Claude (knowledge-work-plugins). Roda depois do estudo das referências, como revisão.",
+      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -1430,6 +1498,7 @@
       ],
       "resumo": "Textos de interface: botões, erros, estados vazios, onboarding, tom de voz.",
       "cuidado": "Plugin design do Claude (knowledge-work-plugins). Roda depois do estudo das referências, como revisão.",
+      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -1450,6 +1519,7 @@
       ],
       "resumo": "Spec de entrega para dev: layout, tokens, estados, breakpoints, casos de borda.",
       "cuidado": "Plugin design do Claude (knowledge-work-plugins). Roda depois do estudo das referências, como revisão.",
+      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -1470,7 +1540,284 @@
       ],
       "resumo": "Auditoria de SEO: técnico, conteúdo, palavras-chave; etapa final de site de cliente.",
       "cuidado": "Plugin marketing do Claude (knowledge-work-plugins). Roda depois do estudo das referências, como revisão.",
+      "em_uso": false,
       "adicionado": "2026-11-22"
     }
-  ]
+  ],
+  "sinonimos": {
+    "_sobre": "Tags e seções em português expandidas para os nomes do inventário (em inglês). Usado por guia, buscar e componente.",
+    "hero": [
+      "hero",
+      "heroes"
+    ],
+    "background": [
+      "background",
+      "backdrop",
+      "fundo",
+      "aurora",
+      "gradient",
+      "dots",
+      "noise",
+      "beams"
+    ],
+    "fundo": [
+      "fundo",
+      "background",
+      "backdrop",
+      "aurora",
+      "gradient"
+    ],
+    "texto": [
+      "texto",
+      "text",
+      "typewriter",
+      "typing",
+      "tipografia",
+      "word",
+      "letter",
+      "split",
+      "scramble"
+    ],
+    "micro-interacao": [
+      "micro",
+      "hover",
+      "magnetic",
+      "ripple",
+      "tilt",
+      "toggle",
+      "interacao"
+    ],
+    "cards": [
+      "card",
+      "cards",
+      "bento"
+    ],
+    "bento": [
+      "bento"
+    ],
+    "scroll": [
+      "scroll",
+      "rolagem",
+      "parallax",
+      "sticky",
+      "reveal"
+    ],
+    "navegacao": [
+      "navegacao",
+      "navbar",
+      "nav",
+      "menu",
+      "dock",
+      "sidebar",
+      "header",
+      "tabs"
+    ],
+    "menu": [
+      "menu",
+      "dropdown"
+    ],
+    "dock": [
+      "dock"
+    ],
+    "botao": [
+      "botao",
+      "button",
+      "buttons",
+      "botoes"
+    ],
+    "botoes": [
+      "botao",
+      "button",
+      "botoes"
+    ],
+    "formulario": [
+      "formulario",
+      "form",
+      "input",
+      "select",
+      "checkbox",
+      "field"
+    ],
+    "input": [
+      "input",
+      "field",
+      "textarea"
+    ],
+    "auth": [
+      "auth",
+      "login",
+      "signup",
+      "sign",
+      "password",
+      "otp"
+    ],
+    "login": [
+      "login",
+      "signin",
+      "signup",
+      "auth"
+    ],
+    "dashboard": [
+      "dashboard",
+      "admin",
+      "stats",
+      "metric",
+      "kpi",
+      "table"
+    ],
+    "grafico": [
+      "grafico",
+      "chart",
+      "charts",
+      "graph"
+    ],
+    "graficos": [
+      "grafico",
+      "chart",
+      "charts"
+    ],
+    "tabela": [
+      "tabela",
+      "table",
+      "data"
+    ],
+    "pricing": [
+      "pricing",
+      "preco",
+      "price"
+    ],
+    "precos": [
+      "pricing",
+      "preco",
+      "price"
+    ],
+    "depoimentos": [
+      "depoimento",
+      "testimonial",
+      "review"
+    ],
+    "marquee": [
+      "marquee",
+      "ticker",
+      "infinite",
+      "logos"
+    ],
+    "transicao": [
+      "transicao",
+      "transition",
+      "morph",
+      "flip"
+    ],
+    "chat-ia": [
+      "chat",
+      "prompt",
+      "ai",
+      "ia",
+      "agent",
+      "message"
+    ],
+    "ai-chat": [
+      "chat",
+      "prompt",
+      "ai",
+      "agent",
+      "message"
+    ],
+    "imagem": [
+      "imagem",
+      "image",
+      "gallery",
+      "galeria",
+      "carousel",
+      "photo"
+    ],
+    "imagens": [
+      "imagem",
+      "image",
+      "gallery",
+      "carousel"
+    ],
+    "video": [
+      "video",
+      "player",
+      "media"
+    ],
+    "icones": [
+      "icone",
+      "icon",
+      "icons"
+    ],
+    "vidro": [
+      "vidro",
+      "glass",
+      "liquid",
+      "frost",
+      "blur"
+    ],
+    "glass": [
+      "glass",
+      "liquid",
+      "frost"
+    ],
+    "intro": [
+      "intro",
+      "preloader",
+      "loader",
+      "loading",
+      "splash"
+    ],
+    "svg": [
+      "svg",
+      "path",
+      "draw",
+      "morph"
+    ],
+    "3d": [
+      "3d",
+      "globe",
+      "globo",
+      "three",
+      "canvas"
+    ],
+    "shader": [
+      "shader",
+      "shaders",
+      "webgl",
+      "dither",
+      "noise"
+    ],
+    "particulas": [
+      "particula",
+      "particle",
+      "sparkles",
+      "stars",
+      "confetti",
+      "meteor"
+    ],
+    "rodape": [
+      "rodape",
+      "footer"
+    ],
+    "sobre": [
+      "sobre",
+      "about",
+      "team"
+    ],
+    "contato": [
+      "contato",
+      "contact"
+    ],
+    "faq": [
+      "faq",
+      "accordion"
+    ],
+    "cta": [
+      "cta"
+    ],
+    "features": [
+      "feature",
+      "features",
+      "recursos"
+    ]
+  }
 }

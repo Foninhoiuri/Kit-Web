@@ -10,7 +10,7 @@ Três partes. Cada uma funciona sozinha; juntas, levam um projeto do começo ao 
 | Parte | Para quê | Comando |
 | --- | --- | --- |
 | **Direção** | conduz e mede o projeto em sete etapas | `kitweb.py instalar PASTA [--site]`, `kitweb.py estado PASTA` |
-| **Componentes** | peças prontas, da casa e de 7 bibliotecas | `kitweb.py buscar TERMOS`, `componentes --ver ID`, `componentes --copiar PASTA/src` |
+| **Componentes** | peças prontas: da casa, 7 bibliotecas instaláveis e o inventário de 34 | `kitweb.py buscar TERMOS`, `componentes --ver ID`, `componentes --copiar PASTA/src` |
 | **Referências** | bibliotecas, inspiração e skills, com licença | `kitweb.py referencias TERMOS`, `adicionar ...` |
 
 **Projeto novo ou existente:** `python kitweb.py instalar PASTA`. Ele põe dentro do projeto as skills (versão fixada em `skills.json`),

@@ -148,7 +148,7 @@ def contexto(pasta):
          "4 Contrato da tela (inclui MARCA e PECAS) > 5 Construir > 6 Conferir (capturas mobile e desktop, revisor) > 7 DESIGN.md. "
          "Identidade e animação do símbolo são parte do método, não esperam pedido. Ajuste em tela que já existe: só 5 e 6.",
          "Componentes da casa (`K componentes --ver ID`): " + ", ".join(kit),
-         "Procurar peça: `K buscar TERMOS` (%d componentes de 7 bibliotecas, em português). Referências: `K referencias [TERMOS]` (%d)." % (len(acervo), len(cat))]
+         "Procurar peça: `K buscar TERMOS` (%d componentes instaláveis e o inventário de 34 bibliotecas, em português). Referências: `K referencias [TERMOS]` (%d)." % (len(acervo), len(cat))]
     if pasta:
         m = medir(pasta)
         t.append("Projeto %s: " % Path(pasta).name + "; ".join("%s %s" % (n, "ok" if not f else "FALTA " + ", ".join(f)) for n, f in m) + ".")

@@ -87,6 +87,35 @@ def buscar(texto, n=12):
     return [a[3] for a in sorted(achados, key=lambda a: a[:3])[:n]]
 
 
+def buscar_inventario(texto, catalogo, n=8):
+    """Peças das bibliotecas sem registro público (as com registro já saem em `buscar`): (biblioteca, grupo, peça)."""
+    extra = {k: set(v) for k, v in catalogo.get("sinonimos", {}).items() if isinstance(v, list)}
+    grupos = [{p} | set(SINONIMOS.get(p, "").split()) | extra.get(p, set()) for p in partes(texto) if len(p) > 2]
+    achados = []
+    for lib in catalogo["itens"]:
+        arq = ARQUIVO.parent / "inventario" / (lib["id"] + ".json")
+        if lib["id"] in REGISTROS or not arq.is_file():
+            continue
+        for g in json.loads(arq.read_text(encoding="utf-8"))["grupos"]:
+            do_grupo = partes(g["nome"])
+            for x in g["itens"]:
+                nome = partes(x["nome"])
+                pontos = sum(3 if s & nome else 1 if s & do_grupo else 0 for s in grupos)
+                if pontos >= 3:
+                    pago = x.get("pro") is True or lib["acesso"] == "pago"
+                    achados.append((-pontos, pago, len(nome), lib["id"], x["nome"], lib, g["nome"], x))
+    vistas, saida = {}, []
+    for a in sorted(achados, key=lambda a: a[:5]):  # no máximo duas por biblioteca, para mostrar opções diferentes
+        vistas[a[3]] = vistas.get(a[3], 0) + 1
+        if vistas[a[3]] <= 2:
+            saida.append(a[5:])
+    return saida[:n]
+
+
+def total_inventario():
+    return len(list((ARQUIVO.parent / "inventario").glob("*.json")))
+
+
 def instalar(i):
     lib = i["id"].split("/")[0]
     return "npx shadcn@latest add " + REGISTROS[lib][1].format(n=i["nome"])

@@ -6,7 +6,7 @@ leem o [AGENTS.md](AGENTS.md)). São três partes que também funcionam sozinhas
 | Parte | O que faz | Comando |
 | --- | --- | --- |
 | **Direção** | conduz e mede o projeto em sete etapas, da ideia ao `DESIGN.md` | `instalar`, `estado` |
-| **Componentes** | 15 peças React da casa e 1.399 de 7 bibliotecas, com busca em português | `buscar`, `componentes` |
+| **Componentes** | 15 peças React da casa, 1.399 instaláveis de 7 bibliotecas e o [inventário de 34](INVENTARIO.md), com busca em português | `buscar`, `componentes` |
 | **Referências** | bibliotecas, inspiração e skills, com licença e cuidado de venda | `referencias`, `adicionar` |
 
 ## Precisa de
@@ -70,6 +70,7 @@ python kitweb.py buscar grafico de area
 python kitweb.py componentes --ver hora
 python kitweb.py componentes --copiar PASTA/src
 python kitweb.py referencias shaders
+python kitweb.py referencias --ver magicui   # a ficha e o que a biblioteca tem dentro
 python kitweb.py adicionar --id x --nome X --url https://x.dev --categoria componentes --licenca MIT
 cd componentes && npm install && npm run dev    # galeria e playground, porta 8660
 ```

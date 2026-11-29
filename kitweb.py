@@ -179,8 +179,9 @@ def cmd_instalar(a):
         shutil.copytree(skill(nome, s), pasta / ".claude", dirs_exist_ok=True)
         print("skill %s %s (%s)" % (nome, s["versao"], s["licenca"]))
     dentro = pasta / ".claude/kitweb"
-    if (KIT / "base").is_dir() and KIT != dentro:
-        shutil.copytree(KIT / "base", dentro / "base", dirs_exist_ok=True)
+    for n in ("base", "inventario"):
+        if KIT != dentro and (KIT / n).is_dir():
+            shutil.copytree(KIT / n, dentro / n, dirs_exist_ok=True)
     dentro.mkdir(parents=True, exist_ok=True)
     origem = KIT / "componentes" if (KIT / "componentes").is_dir() else KIT
     for p in [KIT / n for n in ("kitweb.py", "direcao.py", "acervo.py", "acervo.json", "catalogo.json", "skills.json", "DIRECAO.md")] + [origem / "docs.json"]:
@@ -250,6 +251,9 @@ def cmd_buscar(a):
         print("kit:%s — %s" % (i, c["nome"]))
     for i in acervo.buscar(texto, a.n):
         print("acervo:%s — %s\n    %s" % (i["id"], i["resumo"], acervo.instalar(i)))
+    for lib, grupo, x in acervo.buscar_inventario(texto, catalogo(), a.n):
+        aviso = " [paga: só referência]" if x.get("pro") is True or lib["acesso"] == "pago" else " [confira o plano: %s]" % lib["acesso"] if lib["acesso"] != "gratis" else ""
+        print("lib:%s — %s (%s)%s\n    %s" % (lib["id"], x["nome"], grupo, aviso, lib["url"]))
 
 
 # ── referências ────────────────────────────────────────
@@ -267,7 +271,10 @@ def linha(i):
 def cmd_referencias(a):
     d = catalogo()
     if a.ver:
-        return print(linha(next((i for i in d["itens"] if i["id"] == a.ver), None) or sys.exit("Não existe: " + a.ver)))
+        print(linha(next((i for i in d["itens"] if i["id"] == a.ver), None) or sys.exit("Não existe: " + a.ver)))
+        for g in json.loads(direcao.ler(KIT / "inventario" / (a.ver + ".json")) or "{}").get("grupos", []):
+            print("- %s (%d): %s" % (g["nome"], len(g["itens"]), "; ".join(x["nome"] + (" [Pro]" if x.get("pro") is True else "") for x in g["itens"][:40])))
+        return
     busca = acervo.partes(" ".join(a.termos))
     if not busca:
         for c, desc in d["categorias"].items():
@@ -323,6 +330,8 @@ def cmd_teste(a):
         assert re.search(r"export function %s\b" % peca, fonte), "a trava manda usar %s, que não existe" % peca
     assert all(len(p) == 4 for c in docs.values() for p in c["props"])
     assert all(len(s["commit"]) == 40 for s in json.loads(direcao.ler(KIT / "skills.json")).values())
+    assert acervo.total_inventario() >= 30 and acervo.buscar_inventario("fundo animado", d)
+    assert all({"nome", "itens"} <= set(g) for p in (KIT / "inventario").glob("*.json") for g in json.loads(direcao.ler(p))["grupos"])
     direcao.teste()
     print("ok: %d componentes, %d no acervo, %d referências" % (len(docs), len(acervo.ler()["itens"]), len(ids)))
 
