@@ -15,439 +15,6 @@
     "experimento": "Demos e truques técnicos para estudar.",
     "modelos-3d": "Modelos 3D, ambientes (HDRI) e texturas prontos ou ferramentas para modelar."
   },
-  "fundamentos": {
-    "_sobre": "Piso de UX/UI de todo projeto, site ou software. Nenhuma referência, skill ou efeito passa por cima disto. Texto próprio; para aprofundar, veja os itens da categoria ux-base.",
-    "grupos": [
-      {
-        "grupo": "Objetivo e tarefa",
-        "regras": [
-          "Cada tela tem um objetivo principal e uma ação principal; o resto é secundário e parece secundário.",
-          "A tarefa mais frequente é a mais curta e a mais visível.",
-          "Corte o que não ajuda o objetivo: menos opções decidem mais rápido (lei de Hick).",
-          "Complexidade que não some fica com o sistema, não com a pessoa (lei de Tesler): padrões bons, preenchimento automático, valores sugeridos."
-        ]
-      },
-      {
-        "grupo": "Hierarquia visual",
-        "regras": [
-          "Hierarquia vem de tamanho, peso, cor e espaço, nesta ordem de força; não use só tamanho.",
-          "Um ponto focal por tela ou seção. Se tudo destaca, nada destaca (efeito Von Restorff vale para um item só).",
-          "Títulos dizem o que é a seção; leitura em F ou Z: o importante no topo e à esquerda.",
-          "Texto secundário com menos contraste, nunca menor que o legível."
-        ]
-      },
-      {
-        "grupo": "Agrupamento e layout (Gestalt)",
-        "regras": [
-          "Coisas relacionadas ficam próximas; mais espaço entre grupos do que dentro deles (proximidade).",
-          "Mesma função, mesma aparência (semelhança); região comum (card, fundo) agrupa.",
-          "Grade e escala de espaçamento fixas (ex.: 4/8 px); alinhamentos consistentes.",
-          "Largura de leitura de 45 a 75 caracteres por linha."
-        ]
-      },
-      {
-        "grupo": "Carga cognitiva e memória",
-        "regras": [
-          "Reconhecer é melhor que lembrar: opções visíveis, rótulos claros, histórico e sugestões.",
-          "Agrupe informação em blocos pequenos (lei de Miller); revele o avançado aos poucos (divulgação progressiva).",
-          "Siga as convenções que as pessoas já conhecem de outros sites e apps (lei de Jakob).",
-          "Não faça pensar: nomes óbvios, ícones com rótulo quando houver dúvida."
-        ]
-      },
-      {
-        "grupo": "Interação e feedback",
-        "regras": [
-          "Toda ação tem resposta visível em até 100 ms; operação longa mostra progresso.",
-          "Alvos de clique grandes e perto de onde a mão ou o cursor já está (lei de Fitts); toque com no mínimo 44 px.",
-          "Affordance e sinal claros: o que é clicável parece clicável; estados hover, foco, ativo e desativado diferentes.",
-          "Ação destrutiva pede confirmação ou permite desfazer; desfazer é melhor que confirmar."
-        ]
-      },
-      {
-        "grupo": "Estados",
-        "regras": [
-          "Toda tela e componente com dados tem: vazio, carregando, erro, sucesso e, se houver, sem permissão e parcial.",
-          "Estado vazio explica o que é e oferece a primeira ação.",
-          "Carregamento com esqueleto no lugar do conteúdo, não tela em branco.",
-          "Mensagem de erro diz o que houve, por quê e como resolver, perto de onde aconteceu."
-        ]
-      },
-      {
-        "grupo": "Navegação e arquitetura da informação",
-        "regras": [
-          "A pessoa sempre sabe onde está, de onde veio e para onde pode ir.",
-          "Menu com os nomes que o usuário usa, não os da empresa; poucos itens no primeiro nível.",
-          "Mesma navegação em todas as telas; o caminho de volta nunca some.",
-          "Busca quando houver muito conteúdo; filtros mostram quantos resultados restam."
-        ]
-      },
-      {
-        "grupo": "Formulários",
-        "regras": [
-          "Peça só o necessário; um campo por linha; rótulo sempre visível (placeholder não é rótulo).",
-          "Tipo certo de campo e de teclado; formato de exemplo junto do campo.",
-          "Validação ao sair do campo, com mensagem específica; nunca apague o que a pessoa digitou.",
-          "Botão principal diz o resultado (Criar conta), não Enviar."
-        ]
-      },
-      {
-        "grupo": "Consistência e padrões",
-        "regras": [
-          "Design system com tokens (cor com significado fixo, tipografia, espaçamento, raio, sombra).",
-          "Um componente para cada função; a mesma palavra para a mesma coisa em todo o produto.",
-          "Cor nunca é o único sinal de estado: junte ícone ou texto."
-        ]
-      },
-      {
-        "grupo": "Acessibilidade (WCAG 2.2 AA)",
-        "regras": [
-          "Contraste mínimo 4,5:1 para texto e 3:1 para texto grande e elementos de interface.",
-          "Tudo funciona pelo teclado, com foco visível e ordem lógica.",
-          "HTML semântico; imagem com texto alternativo; campo com rótulo associado.",
-          "Respeite prefers-reduced-motion e o tamanho de fonte do usuário; nada pisca mais de 3 vezes por segundo."
-        ]
-      },
-      {
-        "grupo": "Texto de interface",
-        "regras": [
-          "Frases curtas, na voz da marca, com a palavra mais importante primeiro.",
-          "Botões e links dizem o que fazem; nada de clique aqui.",
-          "Números, datas e moedas no formato do país do usuário."
-        ]
-      },
-      {
-        "grupo": "Responsivo e desempenho",
-        "regras": [
-          "Comece pelo celular; a hierarquia se mantém em todos os tamanhos.",
-          "Conteúdo principal em até 2,5 s (LCP), sem pulos de layout (CLS) e resposta ao toque rápida (INP).",
-          "Imagem no tamanho certo e em formato moderno; efeito pesado nunca atrasa o conteúdo."
-        ]
-      },
-      {
-        "grupo": "Confiança e ética",
-        "regras": [
-          "Nada de padrão enganoso: custo escondido, cancelamento difícil, caixa pré-marcada, urgência falsa.",
-          "Preço, prazo e condições claros antes do compromisso.",
-          "Prova social, contato e políticas fáceis de achar."
-        ],
-        "trilhas": [
-          "site",
-          "software"
-        ]
-      },
-      {
-        "grupo": "Conversão (site)",
-        "trilhas": [
-          "site"
-        ],
-        "regras": [
-          "Primeira dobra responde: o que é, para quem e qual o próximo passo.",
-          "Uma chamada principal repetida ao longo da página; as outras são secundárias.",
-          "Objeções respondidas antes do pedido: prova, garantia, perguntas frequentes."
-        ]
-      },
-      {
-        "grupo": "Uso diário (software)",
-        "trilhas": [
-          "software"
-        ],
-        "regras": [
-          "Densidade ajustada a quem usa o dia todo; atalhos de teclado nas ações frequentes.",
-          "Lembrar filtros, ordenação e o último lugar visitado.",
-          "Ação em lote para o que se repete; tabelas com ordenação, busca e colunas fixas."
-        ]
-      }
-    ]
-  },
-  "secoes": {
-    "hero": [
-      "hero",
-      "background",
-      "texto",
-      "3d",
-      "shader",
-      "particulas"
-    ],
-    "fundo": [
-      "background",
-      "shader",
-      "particulas",
-      "3d"
-    ],
-    "texto": [
-      "texto",
-      "micro-interacao"
-    ],
-    "cards": [
-      "cards",
-      "bento",
-      "scroll"
-    ],
-    "navegacao": [
-      "navegacao",
-      "menu",
-      "dock"
-    ],
-    "botoes": [
-      "botao",
-      "micro-interacao"
-    ],
-    "formulario": [
-      "formulario",
-      "input",
-      "auth"
-    ],
-    "dashboard": [
-      "dashboard",
-      "grafico",
-      "tabela"
-    ],
-    "graficos": [
-      "grafico",
-      "dashboard"
-    ],
-    "precos": [
-      "pricing",
-      "cards"
-    ],
-    "depoimentos": [
-      "depoimentos",
-      "marquee"
-    ],
-    "rolagem": [
-      "scroll",
-      "transicao"
-    ],
-    "transicao": [
-      "transicao",
-      "scroll"
-    ],
-    "chat-ia": [
-      "ai-chat"
-    ],
-    "login": [
-      "auth"
-    ],
-    "imagens": [
-      "imagem",
-      "video",
-      "icones"
-    ],
-    "vidro": [
-      "vidro",
-      "glass"
-    ],
-    "intro": [
-      "intro",
-      "svg",
-      "3d",
-      "particulas",
-      "shader"
-    ]
-  },
-  "etapas": [
-    {
-      "titulo": "Fundamentos de UX/UI (o piso de tudo, antes de qualquer outra etapa)",
-      "categorias": [
-        "ux-base"
-      ],
-      "trilhas": [
-        "site",
-        "software"
-      ],
-      "fundamentos": true,
-      "dica": "Leia os fundamentos abaixo e mantenha-os em todas as etapas: são o piso, nenhuma referência ou skill passa por cima deles. O estudo das referências define o caráter; Impeccable e Taste refinam; os fundamentos garantem que funciona. Instale as skills de UX da categoria ux-base e use o vibe-coding-advisor (uxuiprinciples) antes de gerar componentes.",
-      "skills": [
-        "vibe-coding-advisor"
-      ]
-    },
-    {
-      "titulo": "Estudo das referências (pesa mais que qualquer skill)",
-      "categorias": [
-        "referencia"
-      ],
-      "dica": "Antes de desenhar qualquer coisa: abra cada referência no navegador, espere carregar, role a página inteira e capture telas em vários pontos. Grave em referencias[].estudo: o que ocupa o centro do hero (produto, objeto, marca?), o que preenche e move a tela, como reage à rolagem e ao mouse, a ordem das seções e o que copiar como ideia. Copie a ideia, nunca o código ou a marca. Ordem de peso: este estudo > Impeccable > Taste. Sem estudo de todas as referências, não comece a construir.",
-      "trilhas": [
-        "site",
-        "software"
-      ]
-    },
-    {
-      "titulo": "Conceito: a metáfora da solução",
-      "categorias": [],
-      "conceito": true,
-      "dica": "Leia a identidade da empresa (propósito, visão, valores, origem do nome, jeito de atuar), não o que ela vende. Levante opções das duas linhas, sempre as duas (principalmente em empresa de serviço, cuja entrega não se vê): literais (o resultado mostrado como ele é, no mundo do cliente) e não literais (metáforas, ex.: 'força invisível que dá forma ao que estava solto'). Pelo menos 3 de cada. Nunca mostrar a ferramenta como se fosse a solução (ex.: 'servidores' ou 'IA'). Exemplos que o cliente der são exemplos: capte a ideia, não copie. Mostre as opções com a leitura de cada uma, o cliente escolhe uma ou duas e combina. Grave em conceito: metafora, por_que e secoes (para cada seção do site, o que ela deve fazer o visitante entender ou sentir dentro da metáfora). Esse mapa manda no que cada seção faz; as bibliotecas da etapa de efeitos por seção só executam.",
-      "trilhas": [
-        "site"
-      ]
-    },
-    {
-      "titulo": "Tarefas e telas",
-      "trilhas": [
-        "software"
-      ],
-      "categorias": [],
-      "telas": true,
-      "dica": "Quem usa no dia a dia e quais tarefas faz mais. Liste as telas e o caminho entre elas; para cada tela grave em telas: objetivo, dados (o que mostra), acoes (o que a pessoa faz ali) e estados (vazio, carregando, erro, sucesso, sem permissão). A tarefa mais frequente tem que ser a mais rápida.",
-      "skills": [
-        "ux-heuristics",
-        "design-everyday-things"
-      ]
-    },
-    {
-      "titulo": "Direção de arte (geral e por seção)",
-      "categorias": [
-        "design-md",
-        "skill-ia",
-        "modelos-3d"
-      ],
-      "dica": "Depois do estudo e do conceito, nunca antes. Geral: mundo, paleta, materiais, luz, câmera, ritmo e a lista de modelos a produzir. Por seção, planeje antes de codar: fundo, elemento (o modelo 3D ou visual e o papel dele no conceito), passagem (como chega da seção anterior e vai para a próxima), microinterações e pequenos elementos. Grave em direcao_arte. Impeccable e em seguida Taste refinam este plano; não o substituem. Modelos melhores vêm de modelagem própria (Blender ou Spline) e de bancos com licença clara.",
-      "direcao": true,
-      "trilhas": [
-        "site"
-      ],
-      "skills": [
-        "refactoring-ui",
-        "web-typography",
-        "top-design",
-        "impeccable",
-        "design-taste-frontend"
-      ]
-    },
-    {
-      "titulo": "Direção visual do sistema",
-      "trilhas": [
-        "software"
-      ],
-      "categorias": [
-        "design-md",
-        "skill-ia"
-      ],
-      "direcao_sistema": true,
-      "dica": "Depois do estudo: tokens (cores com significado fixo, espaçamento, raio), densidade (informação por tela), tipografia, ícones, modo claro ou escuro. Siga o design system existente se houver. Grave em direcao_arte.geral. Impeccable e em seguida Taste refinam.",
-      "skills": [
-        "refactoring-ui",
-        "web-typography",
-        "impeccable",
-        "design-taste-frontend"
-      ]
-    },
-    {
-      "titulo": "Base de componentes",
-      "categorias": [
-        "componentes"
-      ],
-      "dica": "Uma base só (shadcn/ui no React, daisyUI no HTML puro). Prefira o que o projeto já usa (itens [em uso]).",
-      "trilhas": [
-        "site",
-        "software"
-      ],
-      "skills": [
-        "vibe-coding-advisor",
-        "refactoring-ui"
-      ]
-    },
-    {
-      "titulo": "Efeitos por seção",
-      "categorias": [
-        "componentes",
-        "comunidade",
-        "shaders-3d",
-        "graficos"
-      ],
-      "dica": "Executam o papel de cada seção no conceito. Elementos 3D atravessam a página: ou um mesmo objeto se mantém do início ao fim, ou toda seção tem o seu e eles passam de uma para a outra. Cada seção tem fundo, elementos, microinterações e pequenos detalhes próprios. Um efeito forte por tela; o resto calmo.",
-      "por_secao": true,
-      "trilhas": [
-        "site"
-      ],
-      "skills": [
-        "top-design",
-        "microinteractions"
-      ]
-    },
-    {
-      "titulo": "Estados e dados",
-      "trilhas": [
-        "software"
-      ],
-      "categorias": [
-        "componentes",
-        "graficos"
-      ],
-      "dica": "Cada tela com todos os estados desenhados: vazio (com o que fazer), carregando (skeleton com a grade real), erro (o que houve e como resolver), sucesso e sem permissão. Use dados de exemplo realistas, nunca lorem ipsum; tabelas e gráficos com os volumes reais esperados.",
-      "skills": [
-        "ux-heuristics",
-        "design-everyday-things",
-        "ux-copy"
-      ]
-    },
-    {
-      "titulo": "Movimento",
-      "categorias": [
-        "animacao"
-      ],
-      "dica": "Anime só transform e opacity, respeite prefers-reduced-motion e reserve altura (sem pulo de layout). Em software, movimento é funcional: confirmar ação, mostrar carregamento e mudança de estado; nada que atrase a tarefa.",
-      "trilhas": [
-        "site",
-        "software"
-      ],
-      "skills": [
-        "microinteractions"
-      ]
-    },
-    {
-      "titulo": "Serviços e mídia",
-      "categorias": [
-        "servico",
-        "geracao-ia"
-      ],
-      "dica": "Login, pagamento e imagens por serviço pronto; segredos só em variável de ambiente. Só entra o que o briefing pedir em 'servicos'.",
-      "so_se_pedido": true,
-      "trilhas": [
-        "site",
-        "software"
-      ]
-    },
-    {
-      "titulo": "Acessibilidade e uso diário",
-      "trilhas": [
-        "software"
-      ],
-      "categorias": [],
-      "dica": "Teclado em tudo (foco visível, atalhos para a tarefa mais frequente), contraste, alvos de toque de 44 px, responsivo de verdade, textos claros nos erros. Teste a tarefa principal do começo ao fim como o usuário faria.",
-      "skills": [
-        "accessibility-review"
-      ]
-    },
-    {
-      "titulo": "Checklist de UX antes de entregar",
-      "categorias": [
-        "ux-base"
-      ],
-      "trilhas": [
-        "site",
-        "software"
-      ],
-      "dica": "Para cada página e componente, abra o checklist correspondente no Checklist Design e confira item por item. Depois rode as revisões: ux-heuristics (severidade 0 a 4), uxui-evaluator, design:accessibility-review, design:design-critique e, em site, marketing:seo-audit. Corrija tudo de severidade 3 e 4 antes de entregar e anote o resto no projeto.",
-      "skills": [
-        "ux-heuristics",
-        "uxui-evaluator",
-        "interface-auditor",
-        "accessibility-review",
-        "design-critique",
-        "seo-audit@site"
-      ]
-    },
-    {
-      "titulo": "Licença antes de entregar",
-      "categorias": [],
-      "dica": "Confira o campo licenca de cada item usado. 'gratis+pro': só o gratuito entra sem compra. 'MIT + Commons Clause': pode usar no site, não pode revender o componente. Comunidade: licença por item. Registre no projeto o que entrou e a licença.",
-      "trilhas": [
-        "site",
-        "software"
-      ]
-    }
-  ],
   "itens": [
     {
       "id": "wondelai-ux-design",
@@ -471,7 +38,6 @@
       ],
       "resumo": "Skills tiradas de livros de referência: ux-heuristics (Krug e Nielsen, severidade, dark patterns, WCAG), refactoring-ui (hierarquia, espaçamento, cor), web-typography, design-everyday-things (affordance, feedback, erros), microinteractions, top-design, lean-ux.",
       "cuidado": "Instalar no Claude Code: /plugin marketplace add wondelai/skills e /plugin install ux-design@wondelai-skills. Outras IAs: npx skills add wondelai/skills/ux-heuristics --global (uma por skill).",
-      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -494,7 +60,6 @@
       ],
       "resumo": "Jornadas guiadas que orquestram várias skills em ordem: create-website, create-app, improve-website, improve-app, conversion-optimization.",
       "cuidado": "Use como checagem de processo junto com o roteiro do Kit Web, não no lugar dele. Instalar: /plugin install metaskills@wondelai-skills (Claude) ou npx skills add wondelai/skills/create-website --global.",
-      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -518,7 +83,6 @@
       ],
       "resumo": "195 princípios de UX/UI com base em pesquisa, em 6 partes (fundamentos, princípios centrais, design system, padrões, interfaces de IA, excelência). Skills: vibe-coding-advisor (antes de gerar componente), uxui-evaluator e interface-auditor (depois), ai-interface-reviewer.",
       "cuidado": "Grátis sem chave (inferência do modelo) e MCP grátis @uxuiprinciples/mcp-server. Códigos, citações e flow-checker exigem a biblioteca paga (US$ 59/ano) e a chave UXUI_API_KEY só em variável de ambiente.",
-      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -539,7 +103,6 @@
       ],
       "resumo": "As leis de UX de Jon Yablonski (Hick, Fitts, Jakob, Miller, Tesler, Von Restorff, efeito estético-usabilidade...), cada uma com explicação e origem.",
       "cuidado": "Consulta e base de raciocínio. A licença não permite copiar nem adaptar o texto: cite a lei pelo nome e escreva com as próprias palavras.",
-      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -562,7 +125,6 @@
       ],
       "resumo": "Checklists de boas práticas por página (login, preços, 404...), componente (botão, formulário, tabela...), fluxo e marca. Serve para conferir cada tela e não esquecer nada.",
       "cuidado": "Use na hora de construir e na revisão final: abra o checklist da página ou componente e confira item por item.",
-      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -586,8 +148,7 @@
         "svg"
       ],
       "resumo": "Motor de animação em JS puro: timelines, SVG, texto, rolagem. Serve em qualquer stack.",
-      "cuidado": "",
-      "em_uso": false
+      "cuidado": ""
     },
     {
       "id": "motion",
@@ -610,8 +171,7 @@
         "svg"
       ],
       "resumo": "Padrão de animação no React (whileInView, useScroll, layout). Parte da stack padrão.",
-      "cuidado": "Exemplos e componentes do Motion+ são pagos.",
-      "em_uso": true
+      "cuidado": "Exemplos e componentes do Motion+ são pagos."
     },
     {
       "id": "transitions-dev",
@@ -632,8 +192,7 @@
         "skill"
       ],
       "resumo": "Biblioteca de transições de UI, builder com agente, Motion Skill e MCP para o agente de código.",
-      "cuidado": "Builder e parte da biblioteca exigem Pro.",
-      "em_uso": false
+      "cuidado": "Builder e parte da biblioteca exigem Pro."
     },
     {
       "id": "shadcn-ui",
@@ -657,8 +216,7 @@
         "dashboard"
       ],
       "resumo": "Base de componentes copiados para o projeto (Radix/Base UI + Tailwind). Base padrão da stack.",
-      "cuidado": "",
-      "em_uso": true
+      "cuidado": ""
     },
     {
       "id": "shadcn-io",
@@ -683,8 +241,7 @@
         "blocos"
       ],
       "resumo": "Catálogo não oficial sobre o shadcn: botões animados, efeitos de texto, fundos, shaders, blocos.",
-      "cuidado": "Blocos e templates via Pro; não é o shadcn oficial.",
-      "em_uso": false
+      "cuidado": "Blocos e templates via Pro; não é o shadcn oficial."
     },
     {
       "id": "aceternity",
@@ -710,8 +267,7 @@
         "glass"
       ],
       "resumo": "Componentes de impacto: spotlight, cards 3D, paralaxe, revelação ao rolar, fundos animados.",
-      "cuidado": "Templates e blocos Pro são pagos. Fácil de exagerar: um por tela.",
-      "em_uso": false
+      "cuidado": "Templates e blocos Pro são pagos. Fácil de exagerar: um por tela."
     },
     {
       "id": "magicui",
@@ -736,8 +292,7 @@
         "landing"
       ],
       "resumo": "Animações de landing page: grade bento, marquee, texto com desfoque, números animados.",
-      "cuidado": "Templates Pro pagos.",
-      "em_uso": false
+      "cuidado": "Templates Pro pagos."
     },
     {
       "id": "reactbits",
@@ -764,8 +319,7 @@
         "glass"
       ],
       "resumo": "Fundos elegantes, efeitos de texto e cursor, versões em CSS e Tailwind. Tem GlassSurface (vidro com refração).",
-      "cuidado": "Pode usar no site do cliente; não pode vender os componentes em si (kit, template, biblioteca).",
-      "em_uso": false
+      "cuidado": "Pode usar no site do cliente; não pode vender os componentes em si (kit, template, biblioteca)."
     },
     {
       "id": "inspira-ui",
@@ -788,8 +342,7 @@
         "particulas"
       ],
       "resumo": "Equivalente Vue/Nuxt de Aceternity e Magic UI.",
-      "cuidado": "",
-      "em_uso": false
+      "cuidado": ""
     },
     {
       "id": "hextaui",
@@ -810,8 +363,7 @@
         "base"
       ],
       "resumo": "Extensão do shadcn com foco em interface de chat de IA (streaming, tool calls, voz).",
-      "cuidado": "Blocos de chat Pro pagos.",
-      "em_uso": false
+      "cuidado": "Blocos de chat Pro pagos."
     },
     {
       "id": "untitledui",
@@ -833,8 +385,7 @@
         "saas"
       ],
       "resumo": "Sistema de design sóbrio e completo, bom para SaaS e painel.",
-      "cuidado": "Boa parte dos componentes e o Figma completo são PRO.",
-      "em_uso": false
+      "cuidado": "Boa parte dos componentes e o Figma completo são PRO."
     },
     {
       "id": "heroui",
@@ -856,8 +407,7 @@
         "navegacao"
       ],
       "resumo": "Biblioteca completa (ex-NextUI), acabamento polido, temas prontos.",
-      "cuidado": "Não misturar com shadcn no mesmo projeto.",
-      "em_uso": false
+      "cuidado": "Não misturar com shadcn no mesmo projeto."
     },
     {
       "id": "heroui-pro",
@@ -877,8 +427,7 @@
         "saas"
       ],
       "resumo": "Blocos e templates pagos sobre o HeroUI.",
-      "cuidado": "Pago: só com licença comprada.",
-      "em_uso": false
+      "cuidado": "Pago: só com licença comprada."
     },
     {
       "id": "daisyui",
@@ -901,8 +450,7 @@
         "navegacao"
       ],
       "resumo": "Plugin Tailwind com classes prontas; funciona sem React (HTML puro, Vue, Svelte).",
-      "cuidado": "",
-      "em_uso": false
+      "cuidado": ""
     },
     {
       "id": "kokonutui",
@@ -923,8 +471,7 @@
         "micro-interacao"
       ],
       "resumo": "Componentes para apps de IA: chat, agentes, inputs e cards.",
-      "cuidado": "Templates Pro pagos.",
-      "em_uso": false
+      "cuidado": "Templates Pro pagos."
     },
     {
       "id": "codedvisuals",
@@ -945,8 +492,7 @@
         "ilustracao"
       ],
       "resumo": "Visuais de interface prontos para ilustrar cards e heros (chat, calendário, gráficos, pagamentos). Tem docs para IA.",
-      "cuidado": "Licença não conferida.",
-      "em_uso": false
+      "cuidado": "Licença não conferida."
     },
     {
       "id": "cult-ui",
@@ -969,8 +515,7 @@
         "blocos"
       ],
       "resumo": "154 componentes animados sobre shadcn, todos grátis; padrões de AI SDK.",
-      "cuidado": "Blocos e Cult Pro à parte.",
-      "em_uso": false
+      "cuidado": "Blocos e Cult Pro à parte."
     },
     {
       "id": "skiper-ui",
@@ -992,8 +537,7 @@
         "navegacao"
       ],
       "resumo": "Componentes autorais com animação caprichada.",
-      "cuidado": "106+ componentes Premium pagos; conferir quais são grátis.",
-      "em_uso": false
+      "cuidado": "106+ componentes Premium pagos; conferir quais são grátis."
     },
     {
       "id": "originkit",
@@ -1010,8 +554,7 @@
         "micro-interacao"
       ],
       "resumo": "Coleção de componentes (página carrega por JS; não conferida).",
-      "cuidado": "Licença e preço não conferidos.",
-      "em_uso": false
+      "cuidado": "Licença e preço não conferidos."
     },
     {
       "id": "freefrontend",
@@ -1035,8 +578,7 @@
         "formulario"
       ],
       "resumo": "Milhares de demos em HTML/CSS/JS organizadas por tipo.",
-      "cuidado": "Cada demo tem autor e licença próprios; conferir no CodePen de origem.",
-      "em_uso": false
+      "cuidado": "Cada demo tem autor e licença próprios; conferir no CodePen de origem."
     },
     {
       "id": "bencho",
@@ -1055,8 +597,7 @@
         "cards"
       ],
       "resumo": "Micro-interações React para agentes: segurar para apagar, tooltip líquido, gráfico 3D, mapa de assentos.",
-      "cuidado": "Licença não conferida.",
-      "em_uso": false
+      "cuidado": "Licença não conferida."
     },
     {
       "id": "aura-build",
@@ -1076,8 +617,7 @@
         "blocos"
       ],
       "resumo": "Gerador de landing pages por IA com biblioteca de componentes da comunidade.",
-      "cuidado": "Plano pago para exportar à vontade.",
-      "em_uso": false
+      "cuidado": "Plano pago para exportar à vontade."
     },
     {
       "id": "21st-dev",
@@ -1100,8 +640,7 @@
         "mcp"
       ],
       "resumo": "Registro gigante de componentes shadcn da comunidade, instalação por CLI e MCP (Magic) para gerar.",
-      "cuidado": "Cada componente tem autor e licença; MCP Magic tem limite grátis.",
-      "em_uso": false
+      "cuidado": "Cada componente tem autor e licença; MCP Magic tem limite grátis."
     },
     {
       "id": "shadcnblocks",
@@ -1122,8 +661,7 @@
         "landing"
       ],
       "resumo": "Seções prontas de landing page sobre shadcn.",
-      "cuidado": "Maioria dos blocos é paga.",
-      "em_uso": false
+      "cuidado": "Maioria dos blocos é paga."
     },
     {
       "id": "tailwind-plus",
@@ -1145,8 +683,7 @@
         "base"
       ],
       "resumo": "Componentes e templates oficiais do Tailwind.",
-      "cuidado": "Pago.",
-      "em_uso": false
+      "cuidado": "Pago."
     },
     {
       "id": "shaders",
@@ -1167,8 +704,7 @@
         "efeito"
       ],
       "resumo": "200+ componentes de shader (aurora, blob, ascii, desfoques, texturas).",
-      "cuidado": "1.000+ shaders e prompts de seção só no Pro.",
-      "em_uso": false
+      "cuidado": "1.000+ shaders e prompts de seção só no Pro."
     },
     {
       "id": "shaders-pro",
@@ -1188,8 +724,7 @@
         "hero"
       ],
       "resumo": "Biblioteca paga do Shaders, com prompts de seção para o agente.",
-      "cuidado": "US$ 10/mês.",
-      "em_uso": false
+      "cuidado": "US$ 10/mês."
     },
     {
       "id": "tsparticles",
@@ -1208,8 +743,7 @@
         "intro"
       ],
       "resumo": "Partículas e confete configuráveis, sucessor do particles.js.",
-      "cuidado": "Pesa no celular; limite a contagem.",
-      "em_uso": false
+      "cuidado": "Pesa no celular; limite a contagem."
     },
     {
       "id": "bklit",
@@ -1219,15 +753,14 @@
       "stack": [
         "react"
       ],
-      "acesso": "conferir",
-      "licenca": "conferir",
+      "acesso": "gratis",
+      "licenca": "MIT (o Studio tem licença à parte)",
       "tags": [
         "grafico",
         "dashboard"
       ],
       "resumo": "235 gráficos com acabamento de design, estúdio de gráficos e exportação em vídeo.",
-      "cuidado": "Licença não conferida; alternativa ao Recharts.",
-      "em_uso": false
+      "cuidado": "Não usar o Studio sem ler a LICENSE-STUDIO.md."
     },
     {
       "id": "recharts",
@@ -1244,8 +777,7 @@
         "dashboard"
       ],
       "resumo": "Gráficos React; parte da stack padrão.",
-      "cuidado": "",
-      "em_uso": true
+      "cuidado": ""
     },
     {
       "id": "dribbble",
@@ -1264,8 +796,7 @@
         "mobile"
       ],
       "resumo": "Conceitos visuais de designers; ótimo para direção, nem sempre realista.",
-      "cuidado": "Muito conceito que não vira produto; confirme com sites reais.",
-      "em_uso": false
+      "cuidado": "Muito conceito que não vira produto; confirme com sites reais."
     },
     {
       "id": "uxpeak",
@@ -1283,8 +814,7 @@
         "processo"
       ],
       "resumo": "Vídeos sobre processo e decisões de UI/UX.",
-      "cuidado": "",
-      "em_uso": false
+      "cuidado": ""
     },
     {
       "id": "mobbin",
@@ -1303,8 +833,7 @@
         "app"
       ],
       "resumo": "Telas e fluxos reais de apps (iOS, Android, web).",
-      "cuidado": "Acesso completo pago.",
-      "em_uso": false
+      "cuidado": "Acesso completo pago."
     },
     {
       "id": "webdesigninspiration",
@@ -1321,8 +850,7 @@
         "landing"
       ],
       "resumo": "Galeria de sites com bom design.",
-      "cuidado": "",
-      "em_uso": false
+      "cuidado": ""
     },
     {
       "id": "refero",
@@ -1342,8 +870,7 @@
         "landing"
       ],
       "resumo": "Telas reais de produtos web pesquisáveis por padrão (onboarding, preços, tabelas).",
-      "cuidado": "Busca completa paga.",
-      "em_uso": false
+      "cuidado": "Busca completa paga."
     },
     {
       "id": "onepagelove",
@@ -1361,8 +888,7 @@
         "portfolio"
       ],
       "resumo": "Sites de uma página só.",
-      "cuidado": "",
-      "em_uso": false
+      "cuidado": ""
     },
     {
       "id": "saaslandingpage",
@@ -1381,8 +907,7 @@
         "pricing"
       ],
       "resumo": "Landing pages de SaaS reais, separadas por seção.",
-      "cuidado": "",
-      "em_uso": false
+      "cuidado": ""
     },
     {
       "id": "recent-design",
@@ -1402,8 +927,7 @@
         "icones"
       ],
       "resumo": "Sites, vídeos de lançamento, imagens OG, ícones de app e skills recentes.",
-      "cuidado": "",
-      "em_uso": false
+      "cuidado": ""
     },
     {
       "id": "godly",
@@ -1421,8 +945,7 @@
         "animacao"
       ],
       "resumo": "Sites premiados com vídeo do movimento.",
-      "cuidado": "",
-      "em_uso": false
+      "cuidado": ""
     },
     {
       "id": "getdesign-md",
@@ -1441,8 +964,7 @@
         "cores"
       ],
       "resumo": "Arquivos DESIGN.md prontos para dar à IA um sistema de design.",
-      "cuidado": "Inspirados em marcas reais: não copie a identidade de terceiros no cliente.",
-      "em_uso": false
+      "cuidado": "Inspirados em marcas reais: não copie a identidade de terceiros no cliente."
     },
     {
       "id": "refero-styles",
@@ -1461,8 +983,7 @@
         "cores"
       ],
       "resumo": "Estilos extraídos de sites reais em formato para agente.",
-      "cuidado": "Mesmo cuidado com marca de terceiros.",
-      "em_uso": false
+      "cuidado": "Mesmo cuidado com marca de terceiros."
     },
     {
       "id": "tasteskill",
@@ -1473,7 +994,7 @@
         "qualquer"
       ],
       "acesso": "gratis",
-      "licenca": "conferir (GitHub)",
+      "licenca": "MIT",
       "tags": [
         "skill",
         "ia",
@@ -1481,8 +1002,7 @@
         "qualidade"
       ],
       "resumo": "Skill que dá gosto de design ao agente: seis passos, checagens e biblioteca de referência.",
-      "cuidado": "Vem depois do estudo das referências e do Impeccable.",
-      "em_uso": false
+      "cuidado": "Só site de empresa; em app, painel ou ferramenta as regras dela atrapalham."
     },
     {
       "id": "impeccable",
@@ -1493,7 +1013,7 @@
         "qualquer"
       ],
       "acesso": "gratis",
-      "licenca": "conferir",
+      "licenca": "Apache-2.0",
       "tags": [
         "skill",
         "ia",
@@ -1502,8 +1022,7 @@
         "acessibilidade"
       ],
       "resumo": "Skill de crítica e polimento de interface; instalável no Claude Code.",
-      "cuidado": "Vem depois do estudo das referências, nunca no lugar dele.",
-      "em_uso": true
+      "cuidado": ""
     },
     {
       "id": "reanimate",
@@ -1522,8 +1041,7 @@
         "copiar-efeito"
       ],
       "resumo": "Skill do Claude Code: aponta uma animação de outro site e ela recria no seu código, comparando o movimento.",
-      "cuidado": "Recriar a ideia, não copiar a marca. Instalar: npx skills add NiazMorshed2007/reanimate -g.",
-      "em_uso": false
+      "cuidado": "Recriar a ideia, não copiar a marca. Instalar: npx skills add NiazMorshed2007/reanimate -g."
     },
     {
       "id": "higgsfield",
@@ -1541,8 +1059,7 @@
         "mcp"
       ],
       "resumo": "Vídeo e imagem por IA (tem MCP); bom para hero em vídeo.",
-      "cuidado": "Pago por crédito.",
-      "em_uso": false
+      "cuidado": "Pago por crédito."
     },
     {
       "id": "designkit",
@@ -1561,8 +1078,7 @@
         "produto"
       ],
       "resumo": "Fotos de produto, vídeos de marketing e posts por IA.",
-      "cuidado": "Pro pago.",
-      "em_uso": false
+      "cuidado": "Pro pago."
     },
     {
       "id": "buzzy",
@@ -1581,8 +1097,7 @@
         "anuncio"
       ],
       "resumo": "Agregador de modelos de vídeo e imagem (Kling, Sora, Nano Banana) com MCP e skills.",
-      "cuidado": "Pago por crédito.",
-      "em_uso": false
+      "cuidado": "Pago por crédito."
     },
     {
       "id": "v0",
@@ -1601,8 +1116,7 @@
         "ia"
       ],
       "resumo": "Gera telas React/shadcn a partir de texto; bom para rascunho rápido.",
-      "cuidado": "Resultado com cara de IA se não houver direção visual.",
-      "em_uso": false
+      "cuidado": "Resultado com cara de IA se não houver direção visual."
     },
     {
       "id": "clerk",
@@ -1622,8 +1136,7 @@
         "usuarios"
       ],
       "resumo": "Login e gestão de usuários prontos, com componentes.",
-      "cuidado": "Chaves só em variável de ambiente; custo sobe por usuário ativo.",
-      "em_uso": false
+      "cuidado": "Chaves só em variável de ambiente; custo sobe por usuário ativo."
     },
     {
       "id": "lucide",
@@ -1639,8 +1152,7 @@
         "icones"
       ],
       "resumo": "Ícones padrão da stack (lucide-react).",
-      "cuidado": "",
-      "em_uso": true
+      "cuidado": ""
     },
     {
       "id": "multiplewindow3d",
@@ -1659,8 +1171,7 @@
         "janelas"
       ],
       "resumo": "Cena three.js que continua entre várias janelas do navegador, sincronizadas por localStorage.",
-      "cuidado": "Truque de demo; não é componente pronto.",
-      "em_uso": false
+      "cuidado": "Truque de demo; não é componente pronto."
     },
     {
       "id": "igloo-inc",
@@ -1681,8 +1192,7 @@
         "webgl"
       ],
       "resumo": "Site premiado: intro em tempo real em que cristais e partículas constroem o ícone, cenas 3D conduzidas pelo scroll (Three.js, GSAP, shaders).",
-      "cuidado": "Os 'recreations' no GitHub são cópia por engenharia reversa de site proprietário: estude a técnica, não copie.",
-      "em_uso": false
+      "cuidado": "Os 'recreations' no GitHub são cópia por engenharia reversa de site proprietário: estude a técnica, não copie."
     },
     {
       "id": "threejs",
@@ -1703,8 +1213,7 @@
         "webgl"
       ],
       "resumo": "Base do 3D na web: cenas, partículas, shaders. Por trás de intros como a do Igloo Inc.",
-      "cuidado": "Pesado no celular: tenha versão leve e respeite prefers-reduced-motion.",
-      "em_uso": false
+      "cuidado": "Pesado no celular: tenha versão leve e respeite prefers-reduced-motion."
     },
     {
       "id": "r3f",
@@ -1724,8 +1233,7 @@
         "webgl"
       ],
       "resumo": "Three.js em componentes React, com o ecossistema drei para atalhos.",
-      "cuidado": "Mesmo cuidado de desempenho do Three.js.",
-      "em_uso": false
+      "cuidado": "Mesmo cuidado de desempenho do Three.js."
     },
     {
       "id": "gsap",
@@ -1746,8 +1254,7 @@
         "timeline"
       ],
       "resumo": "Timelines precisas, ScrollTrigger, DrawSVG, MorphSVG e SplitText; padrão de sites premiados.",
-      "cuidado": "Licença própria, não MIT: grátis, mas proíbe usar em ferramenta concorrente do Webflow.",
-      "em_uso": false
+      "cuidado": "Licença própria, não MIT: grátis, mas proíbe usar em ferramenta concorrente do Webflow."
     },
     {
       "id": "spline",
@@ -1768,8 +1275,7 @@
         "animacao"
       ],
       "resumo": "Modelagem e animação 3D no navegador, rápida e visual; opção para projetos pagos (o plano pago libera exportação e uso comercial sem marca). Exporta para React (react-spline) ou glTF.",
-      "cuidado": "Usar em projeto pago, com o custo do plano repassado. Runtime da Spline pesa; para controle fino, exportar glTF e montar no Three.js/R3F.",
-      "em_uso": false
+      "cuidado": "Usar em projeto pago, com o custo do plano repassado. Runtime da Spline pesa; para controle fino, exportar glTF e montar no Three.js/R3F."
     },
     {
       "id": "blender",
@@ -1786,8 +1292,7 @@
         "modelo"
       ],
       "resumo": "Padrão do kit para modelagem 3D, só quando o projeto tiver 3D (o dia a dia é com componentes React): modelagem, materiais e animação; exportar glTF com Draco.",
-      "cuidado": "Curva de aprendizado maior; manter poucos polígonos e texturas KTX2.",
-      "em_uso": false
+      "cuidado": "Curva de aprendizado maior; manter poucos polígonos e texturas KTX2."
     },
     {
       "id": "polyhaven",
@@ -1806,8 +1311,7 @@
         "modelo"
       ],
       "resumo": "HDRIs, texturas e modelos CC0: iluminação realista para vidro e metal.",
-      "cuidado": "Servir o HDRI do próprio site (não depender de CDN); usar resolução baixa (1k) na web.",
-      "em_uso": false
+      "cuidado": "Servir o HDRI do próprio site (não depender de CDN); usar resolução baixa (1k) na web."
     },
     {
       "id": "sketchfab",
@@ -1824,8 +1328,7 @@
         "modelo"
       ],
       "resumo": "Grande banco de modelos 3D baixáveis em glTF.",
-      "cuidado": "Licença por modelo: CC-BY exige crédito; conferir antes de usar em cliente.",
-      "em_uso": false
+      "cuidado": "Licença por modelo: CC-BY exige crédito; conferir antes de usar em cliente."
     },
     {
       "id": "logo-design",
@@ -1847,7 +1350,6 @@
       ],
       "resumo": "Skill que cria, critica e refaz logos e identidade visual: briefing, conceitos, SVG editável, testes e kit de favicon e ícones; traz 1.432 logos de referência.",
       "cuidado": "Parar no ponto de checagem e mostrar os conceitos antes do kit completo. No Jarvis é a skill jarvis-logo (cópia em Anexos/Skills/logo-design). Em outro ambiente: clonar o repositório.",
-      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -1868,7 +1370,6 @@
       ],
       "resumo": "Auditoria de acessibilidade WCAG 2.1 AA: contraste, teclado, leitor de tela, alvos de toque.",
       "cuidado": "Plugin design do Claude (knowledge-work-plugins). Roda depois do estudo das referências, como revisão.",
-      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -1889,7 +1390,6 @@
       ],
       "resumo": "Crítica estruturada de tela ou mock: usabilidade, hierarquia visual, consistência.",
       "cuidado": "Plugin design do Claude (knowledge-work-plugins). Roda depois do estudo das referências, como revisão.",
-      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -1910,7 +1410,6 @@
       ],
       "resumo": "Audita e documenta design system: tokens, componentes, padrões e lacunas.",
       "cuidado": "Plugin design do Claude (knowledge-work-plugins). Roda depois do estudo das referências, como revisão.",
-      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -1931,7 +1430,6 @@
       ],
       "resumo": "Textos de interface: botões, erros, estados vazios, onboarding, tom de voz.",
       "cuidado": "Plugin design do Claude (knowledge-work-plugins). Roda depois do estudo das referências, como revisão.",
-      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -1952,7 +1450,6 @@
       ],
       "resumo": "Spec de entrega para dev: layout, tokens, estados, breakpoints, casos de borda.",
       "cuidado": "Plugin design do Claude (knowledge-work-plugins). Roda depois do estudo das referências, como revisão.",
-      "em_uso": false,
       "adicionado": "2026-11-22"
     },
     {
@@ -1973,226 +1470,7 @@
       ],
       "resumo": "Auditoria de SEO: técnico, conteúdo, palavras-chave; etapa final de site de cliente.",
       "cuidado": "Plugin marketing do Claude (knowledge-work-plugins). Roda depois do estudo das referências, como revisão.",
-      "em_uso": false,
       "adicionado": "2026-11-22"
     }
-  ],
-  "tipos": {
-    "institucional": [
-      "navegacao",
-      "hero",
-      "cards",
-      "rolagem",
-      "formulario"
-    ],
-    "landing": [
-      "hero",
-      "cards",
-      "depoimentos",
-      "precos",
-      "formulario"
-    ],
-    "saas": [
-      "navegacao",
-      "hero",
-      "cards",
-      "precos",
-      "login",
-      "dashboard"
-    ],
-    "dashboard": [
-      "navegacao",
-      "dashboard",
-      "graficos",
-      "formulario"
-    ],
-    "ecommerce": [
-      "navegacao",
-      "hero",
-      "cards",
-      "imagens",
-      "formulario",
-      "login"
-    ],
-    "portfolio": [
-      "hero",
-      "cards",
-      "imagens",
-      "transicao"
-    ],
-    "app-ia": [
-      "chat-ia",
-      "formulario",
-      "login"
-    ],
-    "sistema": [
-      "navegacao",
-      "dashboard",
-      "formulario",
-      "login"
-    ]
-  },
-  "entrevista": [
-    {
-      "id": "nome",
-      "pergunta": "Qual o nome do projeto ou da marca?",
-      "obrigatoria": true
-    },
-    {
-      "id": "tipo",
-      "pergunta": "Que tipo de projeto é? (%s)",
-      "obrigatoria": true,
-      "por_que": "Define as seções padrão."
-    },
-    {
-      "id": "objetivo",
-      "pergunta": "Qual a única coisa que o projeto precisa conseguir?",
-      "obrigatoria": true,
-      "exemplo": "Gerar pedidos de orçamento de empresas da região."
-    },
-    {
-      "id": "usuarios",
-      "pergunta": "Quem usa o sistema no dia a dia e quais as 3 tarefas que mais faz?",
-      "obrigatoria": true,
-      "trilhas": [
-        "software"
-      ],
-      "por_que": "As telas e a ordem delas saem das tarefas mais frequentes.",
-      "exemplo": "Atendente: abrir chamado, responder cliente, fechar chamado."
-    },
-    {
-      "id": "identidade",
-      "pergunta": "Qual é o propósito, a visão e os valores da empresa, e de onde vem o nome? (procure antes nos documentos dela)",
-      "obrigatoria": true,
-      "por_que": "A metáfora do conceito nasce da identidade, não do que a empresa vende.",
-      "trilhas": [
-        "site"
-      ]
-    },
-    {
-      "id": "publico",
-      "pergunta": "Quem vai usar ou visitar? Seja específico.",
-      "obrigatoria": true,
-      "exemplo": "Donos de pequenas empresas de 5 a 50 funcionários.",
-      "trilhas": [
-        "site"
-      ]
-    },
-    {
-      "id": "acao",
-      "pergunta": "Qual ação o visitante deve fazer, e para onde ela leva?",
-      "obrigatoria": true,
-      "exemplo": "Botão 'Solicitar atendimento' que abre WhatsApp com mensagem pronta.",
-      "trilhas": [
-        "site"
-      ]
-    },
-    {
-      "id": "referencias",
-      "pergunta": "Quais 3 a 5 sites ou telas reais você gosta, e o que exatamente em cada um?",
-      "obrigatoria": true,
-      "por_que": "Sem referência, o resultado sai com cara de IA.",
-      "minimo": 3
-    },
-    {
-      "id": "tom",
-      "pergunta": "Que tom e sensação o projeto deve passar? Três palavras.",
-      "obrigatoria": true,
-      "exemplo": "formal, técnico, confiável"
-    },
-    {
-      "id": "stack",
-      "pergunta": "Qual tecnologia? (react, vue, html…) Já existe código?",
-      "obrigatoria": true
-    },
-    {
-      "id": "marca",
-      "pergunta": "Já existe design system, logo, cores e fontes? Onde estão os arquivos?",
-      "obrigatoria": false,
-      "por_que": "Procure antes nos repositórios e pastas da marca: um design system pronto manda nas etapas 2 e 3. Sem marca, a etapa 2 define uma."
-    },
-    {
-      "id": "secoes",
-      "pergunta": "Quais seções ou telas precisa ter? (deixe vazio para usar o padrão do tipo)",
-      "obrigatoria": false
-    },
-    {
-      "id": "efeitos",
-      "pergunta": "Quanto movimento? calmo, moderado ou intenso.",
-      "obrigatoria": false,
-      "por_que": "Calmo tira shaders, 3D e partículas das sugestões.",
-      "trilhas": [
-        "site"
-      ]
-    },
-    {
-      "id": "aceita_pago",
-      "pergunta": "Pode usar componente ou template pago? (sim ou nao)",
-      "obrigatoria": true,
-      "por_que": "Sem isso, só entram itens grátis."
-    },
-    {
-      "id": "restricoes",
-      "pergunta": "O que não pode aparecer ou ser prometido?",
-      "obrigatoria": false,
-      "exemplo": "Números sem comprovação, depoimentos inventados."
-    },
-    {
-      "id": "servicos",
-      "pergunta": "Precisa de login, pagamento, formulário, blog ou painel?",
-      "obrigatoria": false
-    },
-    {
-      "id": "conteudo",
-      "pergunta": "Os textos e imagens já existem ou serão criados?",
-      "obrigatoria": false
-    },
-    {
-      "id": "midia",
-      "pergunta": "Vai ter vídeo ou imagem gerada por IA? Em quais seções, agora ou depois?",
-      "obrigatoria": false,
-      "por_que": "Código primeiro; vídeo só para 3D realista ou pessoas. Cada mídia vira um espaço marcado no código com o prompt pronto."
-    }
-  ],
-  "midia": {
-    "campos": "id, secao, tipo (video|imagem), formato (ex.: 16:9, loop 8 s, sem áudio), prompt, gerador, arquivo, status (planejado|gerado|aplicado)",
-    "marcador": "No código, cada espaço de mídia leva data-midia=\"<id>\" e um substituto leve (gradiente ou imagem estática) até o arquivo chegar.",
-    "prompt": "Prompt de vídeo em inglês: assunto, ambiente, movimento de câmera, luz, paleta, ritmo, duração, loop sem corte, proporção; sempre 'no text, no logos, no people faces' quando for fundo.",
-    "regra": "Código primeiro: interface, ícones, texto, formas abstratas, luz, vidro, partículas e aberturas são feitos em código (CSS, SVG, shader, Three.js), que fica nítido, leve e reage a mouse e scroll. Vídeo ou imagem gerada só para o que código não faz bem: objetos 3D realistas, pessoas, lugares e produto filmado. Cada item de mídia diz em 'por_que_video' por que não dá em código."
-  },
-  "trilhas": {
-    "site": "Sites e páginas: institucional, landing, portfólio, e-commerce. Conceito, direção de arte por seção, efeitos e 3D.",
-    "software": "Sistemas e apps: painéis, SaaS, sistemas internos, apps de IA. Tarefas, telas, estados, componentes e uso diário."
-  },
-  "trilha_do_tipo": {
-    "institucional": "site",
-    "landing": "site",
-    "portfolio": "site",
-    "ecommerce": "site",
-    "saas": "software",
-    "dashboard": "software",
-    "app-ia": "software",
-    "sistema": "software"
-  },
-  "recriar": {
-    "regra": "Biblioteca ou componente pago (ou a parte Pro de um gratis+pro) não entra no projeto: serve só de referência visual. Recrie o mesmo resultado com código próprio, em sala limpa, usando a base de componentes do projeto e as skills de UI/UX.",
-    "passos": [
-      "Especificar por observação: abra a demo pública do componente, capture telas de cada estado e grave o movimento. Meça tamanhos, espaçamentos, cores, raios, sombras, tempos e curvas, e o comportamento com mouse, toque, teclado, rolagem e prefers-reduced-motion. Escreva a especificação em texto (recriar/<id>.md): estrutura, estados, medidas, animação, acessibilidade.",
-      "Não abrir nem copiar o código-fonte, não baixar arquivo pago, não usar asset, nome, marca ou texto do original. Página atrás de login ou compra: só o que é público.",
-      "Implementar só a partir da especificação (de preferência outra sessão ou agente que não viu a referência), com a base de componentes do projeto.",
-      "Aplicar as skills na implementação: vibe-coding-advisor antes de gerar, refactoring-ui e web-typography no visual, microinteractions e reanimate no movimento (reanimate compara o movimento com a referência), impeccable e design-taste-frontend no refino, accessibility-review no fim.",
-      "Comparar lado a lado com capturas e ajustar até ficar equivalente; onde der, ficar melhor em acessibilidade e desempenho.",
-      "Registrar no projeto: recriado a partir de referência visual de <nome> (<url>), código próprio, e em ux_aplicado as skills usadas."
-    ],
-    "skills": [
-      "vibe-coding-advisor",
-      "refactoring-ui",
-      "web-typography",
-      "microinteractions",
-      "reanimate",
-      "impeccable",
-      "design-taste-frontend",
-      "accessibility-review"
-    ]
-  }
+  ]
 }

@@ -1,0 +1,28 @@
+/* Barra: progresso (só mostra) e deslizante (controlável) */
+.kw-prog { --kw-prog-cor: var(--kw-acento); display: grid; gap: 8px; font-family: var(--kw-fonte); color: var(--kw-texto); min-width: 0; }
+.kw-prog-valor { font-size: 13px; font-weight: 600; color: var(--kw-texto-2); }
+.kw-prog-barra { position: relative; height: var(--esp); border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--kw-texto-2) 22%, transparent); }
+.kw-prog-barra .kw-prog-preench { height: 100%; width: var(--p); border-radius: inherit; background: var(--kw-prog-cor); transition: width 0.6s var(--kw-mola); }
+.kw-prog-barra[data-listrado] .kw-prog-preench {
+  background-image: linear-gradient(135deg, rgb(255 255 255 / 0.28) 25%, transparent 25% 50%, rgb(255 255 255 / 0.28) 50% 75%, transparent 75%);
+  background-size: 18px 18px; animation: kw-listras 0.8s linear infinite;
+}
+.kw-prog-barra[data-indet] .kw-prog-preench { width: 38%; animation: kw-indet 1.3s var(--kw-mola) infinite; }
+@keyframes kw-listras { to { background-position: 18px 0; } }
+@keyframes kw-indet { from { transform: translateX(-100%); } to { transform: translateX(270%); } }
+.kw-prog-circ { --kw-prog-cor: var(--kw-acento); position: relative; display: inline-grid; place-items: center; font-family: var(--kw-fonte); color: var(--kw-texto); }
+.kw-prog-circ .kw-prog-trilho { stroke: color-mix(in srgb, var(--kw-texto-2) 22%, transparent); }
+.kw-prog-circ .kw-prog-preench { stroke: var(--kw-prog-cor); transition: stroke-dashoffset 0.7s var(--kw-mola); }
+.kw-prog-centro { position: absolute; font-size: 15px; font-weight: 600; }
+.kw-prog-gira { animation: kw-gira 1s linear infinite; }
+
+/* Controlável: a área de toque tem 44 px e o polegar acompanha o preenchimento */
+.kw-barra-area { position: relative; display: flex; align-items: center; height: 44px; margin: 0 -14px; padding: 0 14px; touch-action: none; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.kw-barra-area .kw-prog-barra { flex: 1; }
+.kw-barra-ativa .kw-prog-barra .kw-prog-preench { transition: none; }
+.kw-barra-polegar {
+  position: absolute; top: 50%; left: calc(14px + (100% - 28px) * var(--f)); width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+  background: #fff; box-shadow: 0 3px 8px rgb(0 0 0 / 0.2), 0 0 0 0.5px rgb(0 0 0 / 0.1); transition: transform 0.2s var(--kw-mola), box-shadow 0.2s;
+}
+.kw-barra-area[data-arrasta] .kw-barra-polegar { transform: scale(1.12); }
+.kw-barra-area:focus-visible .kw-barra-polegar { box-shadow: 0 0 0 4px color-mix(in srgb, var(--kw-acento) 45%, transparent), 0 3px 8px rgb(0 0 0 / 0.2); }

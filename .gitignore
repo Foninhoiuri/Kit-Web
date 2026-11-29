@@ -8,3 +8,6 @@ build/
 __pycache__/
 .DS_Store
 Thumbs.db
+.estado/
+# mockups dos projetos de Igor: ficam só no computador dele (repositório público)
+componentes/extraidos/

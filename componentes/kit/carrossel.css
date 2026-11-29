@@ -1,0 +1,19 @@
+.kw-car { position: relative; font-family: var(--kw-fonte); color: var(--kw-texto); min-width: 0; }
+.kw-car-trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 16px; outline: none; overscroll-behavior-x: contain; }
+.kw-car-trilho::-webkit-scrollbar { display: none; }
+.kw-car-trilho:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--kw-acento) 55%, transparent); }
+.kw-car-item { flex: 0 0 calc((100% - (var(--por) - 1) * var(--esp)) / var(--por)); scroll-snap-align: start; min-width: 0; }
+.kw-car-seta {
+  position: absolute; top: calc(50% - 22px); z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: var(--kw-vidro); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: var(--kw-texto); cursor: pointer;
+  box-shadow: var(--kw-sombra); transition: transform 0.2s var(--kw-mola), opacity 0.2s;
+}
+.kw-car-seta:hover:not(:disabled) { transform: scale(1.06); } .kw-car-seta:active:not(:disabled) { transform: scale(0.94); }
+.kw-car-seta:disabled { opacity: 0; pointer-events: none; }
+.kw-car-ant { left: 8px; } .kw-car-prox { right: 8px; }
+.kw-car svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.kw-car-pontos { display: flex; justify-content: center; gap: 2px; margin-top: 6px; }
+.kw-car-pontos button { position: relative; width: 24px; height: 24px; border: 0; background: none; cursor: pointer; padding: 0; }
+.kw-car-pontos button::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 99px; transform: translate(-50%, -50%); background: color-mix(in srgb, var(--kw-texto-2) 40%, transparent); transition: width 0.35s var(--kw-mola), background 0.2s; }
+.kw-car-pontos button[aria-current]::after { width: 22px; background: var(--kw-acento); }
+.kw-car-pontos button:focus-visible { outline: 2px solid var(--kw-acento); border-radius: 8px; }

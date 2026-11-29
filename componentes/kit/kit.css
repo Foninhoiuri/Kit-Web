@@ -1,0 +1,167 @@
+@import "./numero.css";
+@import "./interruptor.css";
+@import "./barra.css";
+@import "./spinner.css";
+@import "./medidor.css";
+@import "./carrossel.css";
+@import "./cor.css";
+@import "./grafico.css";
+@import "./contador-botao.css";
+@import "./busca.css";
+/* Componentes do Kit Web. Tokens em --kw-*: sobrescreva no :root do app para casar com a marca. */
+:root {
+  --kw-acento: #007aff;
+  --kw-acento-texto: #fff;
+  --kw-texto: #1d1d1f;
+  --kw-texto-2: #6e6e73;
+  --kw-fundo-campo: #fff;
+  --kw-fundo-suave: #f2f2f7;
+  --kw-borda: rgb(0 0 0 / 0.12);
+  --kw-erro: #d70015;
+  --kw-raio: 12px;
+  --kw-alvo: 44px;
+  --kw-fonte: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --kw-vidro: rgb(255 255 255 / 0.72);
+  --kw-sombra: 0 1px 1px rgb(0 0 0 / 0.04), 0 12px 32px rgb(0 0 0 / 0.14);
+  --kw-mola: cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --kw-acento: #0a84ff;
+    --kw-texto: #f5f5f7;
+    --kw-texto-2: #98989d;
+    --kw-fundo-campo: #1c1c1e;
+    --kw-fundo-suave: #2c2c2e;
+    --kw-borda: rgb(255 255 255 / 0.14);
+    --kw-erro: #ff6961;
+    --kw-vidro: rgb(44 44 46 / 0.72);
+    --kw-sombra: 0 1px 1px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.5);
+  }
+}
+:root[data-tema="escuro"] {
+  --kw-acento: #0a84ff;
+  --kw-texto: #f5f5f7;
+  --kw-texto-2: #98989d;
+  --kw-fundo-campo: #1c1c1e;
+  --kw-fundo-suave: #2c2c2e;
+  --kw-borda: rgb(255 255 255 / 0.14);
+  --kw-erro: #ff6961;
+  --kw-vidro: rgb(44 44 46 / 0.72);
+  --kw-sombra: 0 1px 1px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.5);
+}
+
+.kw-campo, .kw-cor, .kw-prog { grid-template-columns: minmax(0, 1fr); } /* coluna não cresce com o <input> */
+.kw-campo { display: grid; gap: 6px; font-family: var(--kw-fonte); color: var(--kw-texto); min-width: 0; }
+.kw-campo-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.kw-rotulo { font-size: 13px; font-weight: 600; color: var(--kw-texto); }
+.kw-dica { font-size: 12px; color: var(--kw-texto-2); }
+.kw-erro { margin: 0; font-size: 12px; color: var(--kw-erro); }
+.kw-numeros { font-variant-numeric: tabular-nums; }
+.kw-campo svg, .kw-interruptor svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kw-campo button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+:where(.kw-campo, .kw-interruptor) :focus-visible, .kw-interruptor:focus-visible { outline: 3px solid color-mix(in srgb, var(--kw-acento) 55%, transparent); outline-offset: 2px; }
+
+/* Caixa de texto (moeda, data) */
+.kw-caixa {
+  display: flex; align-items: center; min-height: var(--kw-alvo); border-radius: var(--kw-raio);
+  background: var(--kw-fundo-campo); box-shadow: inset 0 0 0 1px var(--kw-borda);
+  transition: box-shadow 0.2s;
+}
+.kw-caixa:focus-within { box-shadow: inset 0 0 0 1.5px var(--kw-acento), 0 0 0 4px color-mix(in srgb, var(--kw-acento) 18%, transparent); }
+.kw-caixa:focus-within :focus-visible { outline: none; }
+.kw-caixa.kw-invalido { box-shadow: inset 0 0 0 1.5px var(--kw-erro); }
+.kw-prefixo { padding-left: 14px; font-size: 17px; color: var(--kw-texto-2); }
+.kw-entrada {
+  flex: 1; min-width: 0; height: var(--kw-alvo); padding: 0 14px; border: 0; background: none;
+  font: inherit; font-size: 17px; color: var(--kw-texto); outline: none;
+}
+.kw-prefixo + .kw-entrada { padding-left: 6px; }
+.kw-entrada::placeholder, .kw-vazio { color: var(--kw-texto-2); opacity: 0.7; }
+.kw-limpar, .kw-icone-botao {
+  display: grid; place-items: center; width: var(--kw-alvo); height: var(--kw-alvo); flex: none;
+  border: 0; background: none; border-radius: 50%; color: var(--kw-texto-2); cursor: pointer;
+}
+.kw-limpar svg { width: 16px; height: 16px; }
+.kw-limpar:hover, .kw-icone-botao:hover { color: var(--kw-texto); }
+
+/* Contador */
+.kw-contador {
+  display: grid; grid-template-columns: var(--kw-alvo) 1fr var(--kw-alvo); align-items: center;
+  height: var(--kw-alvo); padding: 0 2px; border-radius: 999px; background: var(--kw-fundo-suave);
+  touch-action: manipulation; user-select: none;
+}
+.kw-contador-botao {
+  display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: var(--kw-fundo-campo); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); cursor: pointer;
+  transition: transform 0.15s var(--kw-mola), opacity 0.2s;
+}
+.kw-contador-botao:active:not(:disabled) { transform: scale(0.9); }
+.kw-contador-botao:disabled { opacity: 0.35; cursor: default; }
+.kw-contador-valor { display: flex; align-items: baseline; justify-content: center; gap: 4px; height: 100%; align-content: center; flex-wrap: wrap; border-radius: 10px; }
+.kw-contador-numero { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums;  }
+.kw-contador-unidade { font-size: 13px; color: var(--kw-texto-2); }
+@keyframes kw-surgir { from { transform: translateY(30%); opacity: 0; } }
+
+/* Hora */
+.kw-hora { text-align: center; }
+
+/* Data */
+.kw-data { position: relative; }
+.kw-data-botao { display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; }
+.kw-icone { color: var(--kw-acento); flex: none; }
+.kw-vidro {
+  background: var(--kw-vidro); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--kw-sombra), inset 0 0 0 0.5px rgb(255 255 255 / 0.3);
+}
+.kw-calendario {
+  position: absolute; z-index: 50; top: calc(100% + 8px); left: 0; width: min(320px, calc(100vw - 32px));
+  padding: 12px; border-radius: 20px; transform-origin: top left; animation: kw-abrir 0.28s var(--kw-mola);
+}
+@keyframes kw-abrir { from { opacity: 0; transform: scale(0.94) translateY(-6px); } }
+.kw-calendario-topo { display: flex; align-items: center; padding-left: 8px; }
+.kw-calendario-mes { flex: 1; font-size: 15px; font-weight: 600; text-transform: capitalize; }
+.kw-icone-botao { color: var(--kw-acento); width: 36px; height: 36px; }
+.kw-calendario-grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 4px; }
+.kw-calendario-semana { padding: 6px 0; text-align: center; font-size: 11px; font-weight: 600; color: var(--kw-texto-2); text-transform: uppercase; }
+.kw-dia {
+  aspect-ratio: 1; min-height: 38px; border: 0; border-radius: 50%; background: none;
+  font-size: 15px; font-variant-numeric: tabular-nums; cursor: pointer; transition: background 0.15s, transform 0.15s var(--kw-mola);
+}
+.kw-dia:hover:not(:disabled) { background: color-mix(in srgb, var(--kw-acento) 12%, transparent); }
+.kw-dia:active:not(:disabled) { transform: scale(0.9); }
+.kw-dia:disabled { opacity: 0.3; cursor: default; }
+.kw-calendario-dir { left: auto; right: 0; transform-origin: top right; }
+.kw-no-intervalo { background: color-mix(in srgb, var(--kw-acento) 16%, transparent); border-radius: 0; }
+.kw-ponta-ini { border-radius: 50% 0 0 50%; }
+.kw-ponta-fim { border-radius: 0 50% 50% 0; }
+.kw-hoje { color: var(--kw-acento) !important; font-weight: 700; }
+.kw-escolhido { background: var(--kw-acento) !important; color: var(--kw-acento-texto) !important; font-weight: 600; }
+.kw-calendario-rodape { display: flex; justify-content: space-between; margin-top: 4px; }
+.kw-texto-botao { min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--kw-acento); font-weight: 600; cursor: pointer; }
+.kw-texto-botao:disabled { opacity: 0.4; }
+
+/* Segmentado */
+.kw-segmentado {
+  position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr);
+  padding: 2px; border-radius: 10px; background: var(--kw-fundo-suave);
+}
+.kw-segmentado-pilula {
+  position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / var(--n));
+  border-radius: 8px; background: var(--kw-fundo-campo); box-shadow: 0 3px 8px rgb(0 0 0 / 0.12), 0 0 0 0.5px rgb(0 0 0 / 0.04);
+  transform: translateX(calc(100% * var(--i))); transition: transform 0.35s var(--kw-mola);
+}
+.kw-segmento {
+  position: relative; min-height: 40px; padding: 0 10px; border: 0; background: none;
+  font-size: 14px; font-weight: 500; color: var(--kw-texto-2); cursor: pointer; transition: color 0.2s;
+}
+.kw-segmento[aria-checked="true"] { color: var(--kw-texto); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-campo *, .kw-interruptor * { animation: none !important; transition: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .kw-vidro { background: var(--kw-fundo-campo); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --kw-borda: currentColor; }
+}

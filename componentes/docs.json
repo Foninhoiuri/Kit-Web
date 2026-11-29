@@ -1,0 +1,839 @@
+{
+  "contador": {
+    "nome": "Contador",
+    "categoria": "Entrada",
+    "descricao": "Número com − e + em dois jeitos: 'campo' (rótulo em cima, − n + grande) e 'botao' (\"Adicionar +\" que abre num \"− n +\" no próprio lugar, para loja e lista). Segurar repete e acelera; setas, PageUp/PageDown, Home e End funcionam; no máximo avisa o limite. O número troca dígito a dígito. Serve para pessoas, horas, tempo, vezes e valores com passo. A variante botão é portada do AddToCartButton do KokonutUI (MIT).",
+    "importar": "import { Contador } from './kit/kit'",
+    "uso": "const [pessoas, setPessoas] = useState(2)\n\n<Contador rotulo=\"Pessoas\" valor={pessoas} onChange={setPessoas} min={1} max={20} unidade=\"pessoas\" />\n\n// Horas: formatar={(n) => `${String(n).padStart(2, '0')}h`}\n// Valor:  formatar={(n) => `R$ ${n}`} passo={10}\n\n// Botão \"Adicionar +\" (abre ao passar do mínimo; com 1 o − vira lixeira)\n<Contador variante=\"botao\" nome=\"Croissant\" max={8} valor={qtd} onChange={setQtd} />",
+    "props": [
+      [
+        "rotulo",
+        "string",
+        "—",
+        "Texto fixo acima do contador (variante campo)."
+      ],
+      [
+        "valor",
+        "number",
+        "—",
+        "Valor atual (controlado)."
+      ],
+      [
+        "onChange",
+        "(v: number) => void",
+        "—",
+        "Chamado a cada mudança, já dentro de min/max e no passo."
+      ],
+      [
+        "min / max",
+        "number",
+        "0 / 999",
+        "Limites. Os botões desabilitam ao chegar neles."
+      ],
+      [
+        "passo",
+        "number",
+        "1",
+        "Quanto cada toque soma ou subtrai."
+      ],
+      [
+        "unidade",
+        "string",
+        "—",
+        "Texto pequeno ao lado do número (\"pessoas\", \"h:min\")."
+      ],
+      [
+        "formatar",
+        "(v: number) => string",
+        "String",
+        "Como o número aparece. Os dígitos rolam em qualquer formato."
+      ],
+      [
+        "dica",
+        "string",
+        "—",
+        "Texto à direita do rótulo."
+      ],
+      [
+        "variante",
+        "'campo' | 'botao'",
+        "\"campo\"",
+        "'botao' começa fechado em \"Adicionar +\" e abre num − n + ao passar do mínimo."
+      ],
+      [
+        "nome",
+        "string",
+        "rótulo",
+        "Nome usado nos rótulos para leitor de tela (\"Croissant\")."
+      ],
+      [
+        "rotuloAdicionar",
+        "string",
+        "\"Adicionar\"",
+        "Texto do botão fechado (variante botao)."
+      ],
+      [
+        "textoLimite",
+        "(max: number) => string",
+        "\"Limite de N\"",
+        "Aviso que aparece ao tentar passar do máximo."
+      ],
+      [
+        "name",
+        "string",
+        "—",
+        "Nome do campo no formulário: o valor vai no FormData."
+      ]
+    ]
+  },
+  "moeda": {
+    "nome": "Valor em moeda",
+    "categoria": "Entrada",
+    "descricao": "Campo de valor estilo caixa registradora: só dígitos, que entram pela direita (1 → 0,01; 12345 → 123,45), com milhar e centavos já formatados, inclusive no toque. O valor é um inteiro em centavos, sem erro de ponto flutuante.",
+    "importar": "import { CampoMoeda } from './kit/kit'",
+    "uso": "const [valor, setValor] = useState<number | null>(null)   // centavos\n\n<CampoMoeda rotulo=\"Valor\" valor={valor} onChange={setValor} />\n\n// Dólar: moeda=\"USD\" locale=\"en-US\"\n// Erro:  erro={valor === null ? 'Informe um valor' : undefined}",
+    "props": [
+      [
+        "rotulo",
+        "string",
+        "—",
+        "Texto fixo acima do campo."
+      ],
+      [
+        "valor",
+        "number | null",
+        "—",
+        "Centavos (12990 = 129,90). null = vazio."
+      ],
+      [
+        "onChange",
+        "(centavos: number | null) => void",
+        "—",
+        "Chamado a cada dígito."
+      ],
+      [
+        "moeda",
+        "string",
+        "\"BRL\"",
+        "Código ISO da moeda (define o símbolo)."
+      ],
+      [
+        "locale",
+        "string",
+        "\"pt-BR\"",
+        "Define separadores de milhar e decimal."
+      ],
+      [
+        "erro",
+        "string",
+        "—",
+        "Mensagem de erro; pinta a borda e liga aria-invalid."
+      ],
+      [
+        "placeholder",
+        "string",
+        "\"0,00\"",
+        "Texto com o campo vazio."
+      ],
+      [
+        "dica",
+        "string",
+        "—",
+        "Texto à direita do rótulo."
+      ],
+      [
+        "name",
+        "string",
+        "—",
+        "Nome do campo no formulário: o valor vai no FormData."
+      ]
+    ]
+  },
+  "data": {
+    "nome": "Seletor de data",
+    "categoria": "Entrada",
+    "descricao": "Calendário próprio em português, em popover. Hoje fica marcado; setas movem o dia, PageUp/PageDown trocam o mês (Shift = ano), Esc fecha e devolve o foco. Grava AAAA-MM-DD, sem fuso: o dia escolhido é o dia salvo.",
+    "importar": "import { CampoData } from './kit/kit'",
+    "uso": "const [data, setData] = useState('')   // '2026-11-28'\n\n<CampoData rotulo=\"Vencimento\" valor={data} onChange={setData} min={hojeIso()} />",
+    "props": [
+      [
+        "rotulo",
+        "string",
+        "—",
+        "Texto fixo acima do campo."
+      ],
+      [
+        "valor",
+        "string",
+        "—",
+        "'AAAA-MM-DD' ou '' (vazio)."
+      ],
+      [
+        "onChange",
+        "(iso: string) => void",
+        "—",
+        "Chamado ao escolher ou limpar ('')."
+      ],
+      [
+        "min / max",
+        "string",
+        "—",
+        "Primeiro e último dia permitidos (AAAA-MM-DD)."
+      ],
+      [
+        "locale",
+        "string",
+        "\"pt-BR\"",
+        "Nomes de mês e dia."
+      ],
+      [
+        "placeholder",
+        "string",
+        "\"Escolher data\"",
+        "Texto com o campo vazio."
+      ],
+      [
+        "erro",
+        "string",
+        "—",
+        "Mensagem de erro."
+      ],
+      [
+        "name",
+        "string",
+        "—",
+        "Nome do campo no formulário: o valor vai no FormData."
+      ]
+    ]
+  },
+  "hora": {
+    "nome": "Campo de hora",
+    "categoria": "Entrada",
+    "descricao": "Hora de 24 h digitada só com números (830 vira 08:30), teclado numérico no celular; setas e botões − e + andam de 5 em 5 minutos. Grava HH:MM ou vazio.",
+    "importar": "import { CampoHora } from './kit/kit'",
+    "uso": "const [hora, setHora] = useState('08:00')\n\n<CampoHora rotulo=\"Começou às\" name=\"hora\" valor={hora} onChange={setHora} />",
+    "props": [
+      [
+        "rotulo",
+        "string",
+        "—",
+        "Texto fixo acima do campo."
+      ],
+      [
+        "valor",
+        "string",
+        "—",
+        "'HH:MM' ou ''."
+      ],
+      [
+        "onChange",
+        "(hora: string) => void",
+        "—",
+        "Ao sair do campo, com Enter, setas ou botões."
+      ],
+      [
+        "passo",
+        "number",
+        "5",
+        "Minutos que as setas e os botões andam."
+      ],
+      [
+        "name",
+        "string",
+        "—",
+        "Nome do campo no formulário: o valor vai no FormData."
+      ],
+      [
+        "erro",
+        "string",
+        "—",
+        "Mensagem de erro."
+      ]
+    ]
+  },
+  "intervalo": {
+    "nome": "Intervalo de datas",
+    "categoria": "Entrada",
+    "descricao": "O mesmo calendário para escolher um período: o primeiro toque marca o início, o segundo o fim (se vier antes, os dois trocam). Os dias do meio ficam coloridos e o campo mostra quantos dias são.",
+    "importar": "import { CampoIntervalo, type Intervalo } from './kit/kit'",
+    "uso": "const [periodo, setPeriodo] = useState<Intervalo>({ inicio: '', fim: '' })\n\n<CampoIntervalo rotulo=\"Estadia\" valor={periodo} onChange={setPeriodo} min={hojeIso()} />",
+    "props": [
+      [
+        "rotulo",
+        "string",
+        "—",
+        "Texto fixo acima do campo."
+      ],
+      [
+        "valor",
+        "{ inicio: string; fim: string }",
+        "—",
+        "Datas AAAA-MM-DD. fim vazio = só o início foi escolhido."
+      ],
+      [
+        "onChange",
+        "(v: Intervalo) => void",
+        "—",
+        "Chamado a cada toque."
+      ],
+      [
+        "min / max",
+        "string",
+        "—",
+        "Limites do calendário."
+      ],
+      [
+        "dica",
+        "string",
+        "\"N dias\"",
+        "Sobrescreve a dica automática."
+      ]
+    ]
+  },
+  "segmentado": {
+    "nome": "Segmentado",
+    "categoria": "Entrada",
+    "descricao": "Escolha entre 2 e 5 opções curtas. A pílula desliza até a opção escolhida; as setas do teclado trocam.",
+    "importar": "import { Segmentado } from './kit/kit'",
+    "uso": "<Segmentado rotulo=\"Período\" valor={p} onChange={setP}\n  opcoes={[{ valor: 'dia', texto: 'Dia' }, { valor: 'semana', texto: 'Semana' }]} />",
+    "props": [
+      [
+        "rotulo",
+        "string",
+        "—",
+        "Nome do grupo (lido por leitor de tela)."
+      ],
+      [
+        "valor",
+        "T extends string",
+        "—",
+        "Opção escolhida."
+      ],
+      [
+        "onChange",
+        "(v: T) => void",
+        "—",
+        "Chamado ao escolher."
+      ],
+      [
+        "opcoes",
+        "{ valor: T; texto: string }[]",
+        "—",
+        "Lista de opções."
+      ]
+    ]
+  },
+  "interruptor": {
+    "nome": "Interruptor",
+    "categoria": "Entrada",
+    "descricao": "Liga/desliga completo: 6 estilos (iOS, quadrado, contorno, solar, sim/não, check), 3 tamanhos, cor própria, estado carregando, desabilitado, chave dos dois lados e modo só-chave. A linha inteira é o botão (alvo de 44 px) e a bolinha estica sob o dedo.",
+    "importar": "import { Interruptor } from './kit/kit'",
+    "uso": "<Interruptor rotulo=\"Notificações\" dica=\"Avisos do dia\" ligado={on} onChange={setOn} />\n\n<Interruptor variante=\"solar\" tamanho=\"g\" rotulo=\"Tema\" ligado={claro} onChange={setClaro} />\n<Interruptor carregando ligado={on} onChange={setOn} />   // só a chave, girando",
+    "props": [
+      [
+        "ligado",
+        "boolean",
+        "—",
+        "Estado atual (controlado)."
+      ],
+      [
+        "onChange",
+        "(v: boolean) => void",
+        "—",
+        "Chamado ao alternar (ignorado enquanto carregando)."
+      ],
+      [
+        "rotulo",
+        "string",
+        "—",
+        "Texto da linha. Sem ele, só a chave aparece."
+      ],
+      [
+        "dica",
+        "string",
+        "—",
+        "Texto pequeno sob o rótulo."
+      ],
+      [
+        "variante",
+        "'ios' | 'quadrado' | 'contorno' | 'solar' | 'simnao' | 'check'",
+        "\"ios\"",
+        "Estilo da chave."
+      ],
+      [
+        "tamanho",
+        "'p' | 'm' | 'g'",
+        "\"m\"",
+        "40, 51 ou 64 px de largura."
+      ],
+      [
+        "cor",
+        "string",
+        "#34c759",
+        "Cor do trilho ligado."
+      ],
+      [
+        "carregando",
+        "boolean",
+        "false",
+        "Anel girando na bolinha; toques são ignorados."
+      ],
+      [
+        "lado",
+        "'direita' | 'esquerda'",
+        "\"direita\"",
+        "De que lado fica a chave."
+      ],
+      [
+        "disabled",
+        "boolean",
+        "false",
+        "Desabilita."
+      ]
+    ]
+  },
+  "barra": {
+    "nome": "Barra",
+    "categoria": "Entrada",
+    "descricao": "Progresso e deslizante são a mesma barra. Sem `onChange` ela só mostra (progresso, role=progressbar); com `onChange` você a controla: arrasta, toca, usa as setas, Home/End e PageUp/PageDown (role=slider). Também tem o formato circular (só mostra) e o indeterminado (sem valor). O valor troca dígito a dígito pelo Numero.",
+    "importar": "import { Barra } from './kit/kit'",
+    "uso": "// só mostra (progresso)\n<Barra rotulo=\"Enviando\" valor={62} />\n<Barra variante=\"circular\" valor={62} />\n<Barra rotulo=\"Processando\" />   // indeterminado\n\n// controlável (deslizante)\n<Barra rotulo=\"Gorjeta\" valor={g} onChange={setG} min={0} max={30} formatar={(n) => `${n}%`} />",
+    "props": [
+      [
+        "valor",
+        "number",
+        "—",
+        "Valor atual. Ausente = indeterminado."
+      ],
+      [
+        "onChange",
+        "(v: number) => void",
+        "—",
+        "Com ele a barra é controlável (deslizante). Sem ele, só mostra."
+      ],
+      [
+        "min / max / passo",
+        "number",
+        "0 / 100 / 1",
+        "Faixa e passo (o valor sempre cai num múltiplo do passo)."
+      ],
+      [
+        "variante",
+        "'barra' | 'circular'",
+        "\"barra\"",
+        "Circular só mostra."
+      ],
+      [
+        "rotulo",
+        "string",
+        "—",
+        "Texto acima da barra e nome para leitor de tela."
+      ],
+      [
+        "dica",
+        "string",
+        "—",
+        "Texto pequeno ao lado do rótulo."
+      ],
+      [
+        "mostrarValor",
+        "boolean",
+        "true",
+        "Mostra o valor rolando."
+      ],
+      [
+        "formatar",
+        "(v: number) => string",
+        "\"62%\" ou número",
+        "Texto do valor (também usado no aria-valuetext)."
+      ],
+      [
+        "tamanho",
+        "'p' | 'm' | 'g'",
+        "\"m\"",
+        "Espessura da barra: 6, 10 ou 16 px."
+      ],
+      [
+        "cor",
+        "string",
+        "var(--kw-acento)",
+        "Cor do preenchimento."
+      ],
+      [
+        "listrado",
+        "boolean",
+        "false",
+        "Listras andando (só mostra)."
+      ]
+    ]
+  },
+  "busca-adicionar": {
+    "nome": "Busca com adicionar",
+    "categoria": "Entrada",
+    "descricao": "Campo de busca que, quando o item não existe, mostra a linha \"Adicionar “texto”\". Comparação sem acento e sem caixa. Combobox acessível: ↑ ↓ navegam, Enter escolhe, Esc fecha.",
+    "importar": "import { BuscaAdicionar } from './kit/kit'",
+    "uso": "const [itens, setItens] = useState(['Açaí', 'Banana'])\nconst [sel, setSel] = useState('')\n\n<BuscaAdicionar rotulo=\"Fruta\" opcoes={itens} valor={sel} onChange={setSel}\n  onAdicionar={(t) => setItens((a) => [...a, t])} />",
+    "props": [
+      [
+        "rotulo",
+        "string",
+        "—",
+        "Texto acima do campo."
+      ],
+      [
+        "opcoes",
+        "string[]",
+        "—",
+        "Itens existentes."
+      ],
+      [
+        "valor",
+        "string",
+        "—",
+        "Item escolhido."
+      ],
+      [
+        "onChange",
+        "(v: string) => void",
+        "—",
+        "Chamado ao escolher ou limpar."
+      ],
+      [
+        "onAdicionar",
+        "(texto: string) => void",
+        "—",
+        "Chamado ao escolher \"Adicionar\". Sem ele, a linha de adicionar não aparece."
+      ],
+      [
+        "textoAdicionar",
+        "(t: string) => string",
+        "Adicionar “t”",
+        "Texto da linha de adicionar."
+      ],
+      [
+        "placeholder",
+        "string",
+        "\"Buscar…\"",
+        "Texto com o campo vazio."
+      ]
+    ]
+  },
+  "seletor-cor": {
+    "nome": "Seletor de cor",
+    "categoria": "Entrada",
+    "descricao": "Matriz de saturação × brilho (arraste ou use as setas, Shift = passo de 10%), barra de matiz, campo hexadecimal (aceita #abc e cola), conta-gotas quando o navegador tem e cores salvas. As salvas ficam no navegador: \"+\" guarda a atual, \"−\" remove.",
+    "importar": "import { SeletorCor } from './kit/kit'",
+    "uso": "const [cor, setCor] = useState('#007aff')\n\n<SeletorCor valor={cor} onChange={setCor} salvarEm=\"minha-app-cores\" />",
+    "props": [
+      [
+        "valor",
+        "string",
+        "—",
+        "Cor atual em #rrggbb."
+      ],
+      [
+        "onChange",
+        "(hex: string) => void",
+        "—",
+        "Chamado a cada mudança, sempre #rrggbb minúsculo."
+      ],
+      [
+        "salvarEm",
+        "string | null",
+        "\"kw-cores\"",
+        "Chave do localStorage para as cores salvas; null = não persiste."
+      ],
+      [
+        "padroes",
+        "string[]",
+        "CORES_PADRAO",
+        "Cores salvas de partida."
+      ],
+      [
+        "rotulo",
+        "string",
+        "\"Cor\"",
+        "Nome do grupo para leitor de tela."
+      ]
+    ]
+  },
+  "numero": {
+    "nome": "Número rolante",
+    "categoria": "Feedback",
+    "descricao": "Todo número que aparece em componente (fora de campo de digitar) rola dígito a dígito, como um odômetro. Cada dígito é uma roda 0–9 contada da direita: um dígito novo à esquerda não mexe nas rodas que já existem. Qualquer formato serve (1.234,56 · 08h · R$ 50 · 7,2K). Leitor de tela lê o texto inteiro.",
+    "importar": "import { Numero } from './kit/kit'",
+    "uso": "<Numero valor={total.toLocaleString('pt-BR')} />\n<Numero valor={`R$ ${preco}`} className=\"preco\" />",
+    "props": [
+      [
+        "valor",
+        "string | number",
+        "—",
+        "O texto a mostrar; os dígitos viram rodas."
+      ],
+      [
+        "className",
+        "string",
+        "—",
+        "Classe extra (tamanho, peso e cor vêm do texto ao redor)."
+      ]
+    ]
+  },
+  "spinner": {
+    "nome": "Spinner",
+    "categoria": "Feedback",
+    "descricao": "Oito loaders só de CSS: anel, arco, pontos, barras, pulso, radial, órbita e grade. Mesmo tamanho e cor em todos; role=status com rótulo. Inclui também o Esqueleto (bloco com brilho) para ocupar o lugar do conteúdo.",
+    "importar": "import { Spinner, Esqueleto } from './kit/kit'",
+    "uso": "<Spinner variante=\"radial\" tamanho=\"g\" />\n<Esqueleto largura=\"60%\" altura={14} />",
+    "props": [
+      [
+        "variante",
+        "'anel' | 'arco' | 'pontos' | 'barras' | 'pulso' | 'radial' | 'orbita' | 'grade'",
+        "\"anel\"",
+        "Estilo do loader."
+      ],
+      [
+        "tamanho",
+        "'p' | 'm' | 'g' | number",
+        "\"m\"",
+        "16, 24, 40 px ou um número em px."
+      ],
+      [
+        "cor",
+        "string",
+        "var(--kw-acento)",
+        "Cor do loader."
+      ],
+      [
+        "rotulo",
+        "string",
+        "\"Carregando\"",
+        "Texto para leitor de tela."
+      ]
+    ]
+  },
+  "medidor-uso": {
+    "nome": "Medidor de uso",
+    "categoria": "Dados",
+    "descricao": "A \"barra de memória do iPhone\": de 0 a 100%, quanto cada coisa consome de uma capacidade. Três jeitos de ver o mesmo dado: barra com segmentos, campo de pontos (um por unidade) e anel que se arrasta e gira como uma roleta. Passar o mouse numa categoria acende ela e o número rola até a parcela. \"Compactar\" dobra uma categoria com uma onda. Portado do Context meter do Bencho e do Spending Ring do KokonutUI (ambos MIT).",
+    "importar": "import { MedidorUso } from './kit/kit'",
+    "uso": "const categorias = [\n  { id: 'fotos', nome: 'Fotos', valor: 46.1 },\n  { id: 'apps', nome: 'Apps', valor: 12.8 },\n]\n\n<MedidorUso titulo=\"Armazenamento\" capacidade={128} unidade=\" GB\" categorias={categorias} variante=\"barra\" />\n<MedidorUso variante=\"anel\" capacidade={128} categorias={categorias} />",
+    "props": [
+      [
+        "categorias",
+        "{ id; nome; valor; cor? }[]",
+        "—",
+        "O que consome. A cor padrão vem da paleta; defina `cor` para fixar."
+      ],
+      [
+        "capacidade",
+        "number",
+        "—",
+        "Total disponível, na mesma unidade dos valores."
+      ],
+      [
+        "unidade",
+        "string",
+        "\"K\"",
+        "Sufixo dos números (\" GB\", \"K\")."
+      ],
+      [
+        "titulo",
+        "string",
+        "\"Uso\"",
+        "Título do cartão."
+      ],
+      [
+        "variante",
+        "'barra' | 'pontos' | 'anel'",
+        "\"barra\"",
+        "Como o dado é desenhado."
+      ],
+      [
+        "monocromatico",
+        "boolean",
+        "false",
+        "Categorias como força da tinta, a maior primeiro."
+      ],
+      [
+        "compactar",
+        "{ categoria; para; rotulo?; desfazer? }",
+        "—",
+        "Mostra o botão que dobra uma categoria para outro valor (e desfaz)."
+      ],
+      [
+        "formatar",
+        "(v: number) => string",
+        "valor + unidade",
+        "Texto dos números."
+      ]
+    ]
+  },
+  "carrossel": {
+    "nome": "Carrossel",
+    "categoria": "Conteúdo",
+    "descricao": "Trilho com scroll-snap nativo: o dedo e a roda do mouse funcionam de graça. Setas, pontos que esticam, volta ao início, autoplay que pausa com o mouse ou o foco e some com \"reduzir movimento\". De 1 a 4 itens por vista.",
+    "importar": "import { Carrossel } from './kit/kit'",
+    "uso": "<Carrossel itens={[<Foto1 />, <Foto2 />, <Foto3 />]} porVista={2} autoplay={4000} />",
+    "props": [
+      [
+        "itens",
+        "ReactNode[]",
+        "—",
+        "Os slides."
+      ],
+      [
+        "porVista",
+        "number",
+        "1",
+        "Quantos slides aparecem juntos."
+      ],
+      [
+        "espaco",
+        "number",
+        "12",
+        "Espaço entre slides, em px."
+      ],
+      [
+        "setas / pontos",
+        "boolean",
+        "true",
+        "Mostra as setas e os pontos."
+      ],
+      [
+        "autoplay",
+        "number",
+        "0",
+        "Milissegundos entre slides; 0 desliga."
+      ],
+      [
+        "loop",
+        "boolean",
+        "true",
+        "Volta ao início depois do último."
+      ],
+      [
+        "rotulo",
+        "string",
+        "\"Carrossel\"",
+        "Nome para leitor de tela."
+      ]
+    ]
+  },
+  "grafico-area": {
+    "nome": "Gráfico de área",
+    "categoria": "Dados",
+    "descricao": "Gráfico de área em SVG puro, sem visx, d3 nem motion. Várias séries, degradê, curva suave/linear/degrau, empilhado, marcadores, bordas que somem, cruzeta com ponto e painel (mouse, toque ou setas) e revelação da esquerda para a direita. Inspirado na API do Area Chart do Bklit UI (MIT); implementação própria.",
+    "importar": "import { GraficoArea } from './kit/kit'",
+    "uso": "const dados = [\n  { data: new Date('2026-01-01'), receita: 12000, custos: 8500 },\n  { data: new Date('2026-01-02'), receita: 13500, custos: 9200 },\n]\n\n<GraficoArea dados={dados} series={[{ chave: 'receita', nome: 'Receita' }, { chave: 'custos', nome: 'Custos' }]} />\n\n// empilhado, degrau, bordas suaves:\n<GraficoArea dados={dados} series={series} empilhado curva=\"degrau\" fadeBordas />",
+    "props": [
+      [
+        "dados",
+        "Record<string, number | string | Date>[]",
+        "—",
+        "Uma linha por ponto."
+      ],
+      [
+        "series",
+        "{ chave; nome?; cor? }[]",
+        "—",
+        "Quais chaves de `dados` viram áreas. Cor padrão: --kw-serie-1…5."
+      ],
+      [
+        "x",
+        "string",
+        "\"data\"",
+        "Chave do eixo X (Date, número ou texto)."
+      ],
+      [
+        "curva",
+        "'suave' | 'linear' | 'degrau'",
+        "\"suave\"",
+        "Suave = monotônica (não passa do valor entre os pontos)."
+      ],
+      [
+        "empilhado",
+        "boolean",
+        "false",
+        "Soma as séries uma sobre a outra."
+      ],
+      [
+        "opacidadeTopo / opacidadeBase",
+        "number",
+        "0.4 / 0",
+        "Degradê vertical do preenchimento."
+      ],
+      [
+        "espessura",
+        "number",
+        "2",
+        "Espessura da linha."
+      ],
+      [
+        "linha / marcadores",
+        "boolean",
+        "true / false",
+        "Linha no topo da área; anel em cada ponto."
+      ],
+      [
+        "grade",
+        "'horizontal' | 'vertical' | 'ambas' | 'nenhuma'",
+        "\"horizontal\"",
+        "Linhas de grade."
+      ],
+      [
+        "ticksX / ticksY",
+        "number",
+        "5 / 4",
+        "Quantidade de marcas nos eixos."
+      ],
+      [
+        "eixoY",
+        "boolean",
+        "true",
+        "Mostra os valores à esquerda."
+      ],
+      [
+        "cruzeta / pontos / etiquetaData",
+        "boolean",
+        "true",
+        "Linha vertical, pontos e a pílula da data ao apontar."
+      ],
+      [
+        "fadeBordas",
+        "boolean",
+        "false",
+        "Preenchimento e linha somem nas pontas."
+      ],
+      [
+        "animacao",
+        "number",
+        "1100",
+        "Duração da revelação em ms; 0 desliga."
+      ],
+      [
+        "chaveAnimacao",
+        "string | number",
+        "—",
+        "Mude para repetir a animação."
+      ],
+      [
+        "razao",
+        "number",
+        "2",
+        "Largura ÷ altura."
+      ],
+      [
+        "legenda",
+        "boolean",
+        "séries > 1",
+        "Mostra a legenda."
+      ],
+      [
+        "formatarX / formatarValor",
+        "function",
+        "pt-BR",
+        "Texto dos eixos e do painel."
+      ]
+    ]
+  }
+}

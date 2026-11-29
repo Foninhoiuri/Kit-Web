@@ -1,0 +1,19 @@
+:root { --kw-serie-1: var(--kw-acento); --kw-serie-2: #af52de; --kw-serie-3: #34c759; --kw-serie-4: #ff9500; --kw-serie-5: #ff2d55; }
+.kw-gr { position: relative; width: 100%; font-family: var(--kw-fonte); color: var(--kw-texto); outline: none; border-radius: 12px; min-width: 0; }
+.kw-gr:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--kw-acento) 45%, transparent); }
+.kw-gr-caixa { position: relative; }
+.kw-gr svg { display: block; overflow: visible; }
+.kw-gr-grade { stroke: var(--kw-borda); stroke-dasharray: 4 4; }
+.kw-gr-texto { fill: var(--kw-texto-2); font-size: 11px; font-variant-numeric: tabular-nums; transition: opacity 0.15s; }
+.kw-gr-cruz { stroke: var(--kw-texto-2); stroke-dasharray: 4 4; opacity: 0.7; }
+.kw-gr-ponto { stroke: var(--kw-fundo-campo); stroke-width: 2; }
+.kw-gr-marcador { fill: var(--kw-fundo-campo); }
+.kw-gr-pilula { position: absolute; bottom: 0; transform: translateX(-50%); padding: 3px 8px; border-radius: 999px; background: var(--kw-texto); color: var(--kw-fundo-campo); font-size: 11px; font-weight: 600; white-space: nowrap; pointer-events: none; }
+.kw-gr-painel { position: absolute; z-index: 5; min-width: 130px; padding: 8px 10px; border-radius: 12px; pointer-events: none; font-size: 12px; display: grid; gap: 4px; transform: translateX(14px); }
+.kw-gr-painel[data-lado="esq"] { transform: translateX(calc(-100% - 14px)); }
+.kw-gr-painel strong { font-size: 12px; margin-bottom: 2px; }
+.kw-gr-linha { display: flex; align-items: center; gap: 6px; }
+.kw-gr-linha i, .kw-gr-legenda i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.kw-gr-linha span { flex: 1; color: var(--kw-texto-2); }
+.kw-gr-legenda { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; margin-top: 8px; font-size: 12px; color: var(--kw-texto-2); }
+.kw-gr-legenda span { display: inline-flex; align-items: center; gap: 6px; }

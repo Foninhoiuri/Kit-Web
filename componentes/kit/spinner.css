@@ -1,0 +1,33 @@
+/* Spinner: 8 loaders, todos do tamanho --s e da cor --kw-spin-cor */
+.kw-spin { --kw-spin-cor: var(--kw-acento); position: relative; display: inline-block; width: var(--s); height: var(--s); color: var(--kw-spin-cor); flex: none; }
+.kw-spin i { position: absolute; display: block; }
+.kw-spin[data-v="anel"] { border-radius: 50%; border: calc(var(--s) / 8) solid color-mix(in srgb, currentColor 22%, transparent); border-top-color: currentColor; animation: kw-gira 0.8s linear infinite; }
+.kw-spin[data-v="arco"] { border-radius: 50%; border: calc(var(--s) / 8) solid transparent; border-top-color: currentColor; border-right-color: currentColor; animation: kw-gira 0.6s cubic-bezier(0.5, 0, 0.5, 1) infinite; }
+.kw-spin[data-v="pontos"] i { top: 38%; width: 24%; height: 24%; border-radius: 50%; background: currentColor; left: calc(var(--i) * 38%); animation: kw-pula 0.9s ease-in-out calc(var(--i) * 0.15s) infinite; }
+.kw-spin[data-v="barras"] i { bottom: 8%; width: 16%; height: 84%; border-radius: 99px; background: currentColor; left: calc(var(--i) * 28%); transform-origin: bottom; animation: kw-barra 0.9s ease-in-out calc(var(--i) * 0.12s) infinite; }
+.kw-spin[data-v="pulso"] i { inset: 0; border-radius: 50%; border: calc(var(--s) / 14) solid currentColor; opacity: 0; animation: kw-onda 1.4s cubic-bezier(0.2, 0.6, 0.3, 1) calc(var(--i) * 0.7s) infinite; }
+.kw-spin[data-v="radial"] i { left: 46%; top: 4%; width: 8%; height: 26%; border-radius: 99px; background: currentColor; transform-origin: 50% 170%; transform: rotate(calc(var(--i) * 30deg)); opacity: 0.12; animation: kw-raio 1s linear calc(var(--i) * 0.0833s) infinite; }
+.kw-spin[data-v="orbita"] { animation: kw-gira 1.6s linear infinite; }
+.kw-spin[data-v="orbita"] i { left: 36%; width: 28%; height: 28%; border-radius: 50%; background: currentColor; top: calc(var(--i) * 72%); animation: kw-respira 1.6s ease-in-out calc(var(--i) * 0.8s) infinite; }
+.kw-spin[data-v="grade"] i { width: 28%; height: 28%; border-radius: 2px; background: currentColor; }
+.kw-spin[data-v="grade"] i:nth-child(3n+1) { left: 0; } .kw-spin[data-v="grade"] i:nth-child(3n+2) { left: 36%; } .kw-spin[data-v="grade"] i:nth-child(3n) { left: 72%; }
+.kw-spin[data-v="grade"] i:nth-child(n+1):nth-child(-n+3) { top: 0; } .kw-spin[data-v="grade"] i:nth-child(n+4):nth-child(-n+6) { top: 36%; } .kw-spin[data-v="grade"] i:nth-child(n+7) { top: 72%; }
+.kw-spin[data-v="grade"] i { animation: kw-grade 1.2s ease-in-out infinite; }
+.kw-spin[data-v="grade"] i:nth-child(2), .kw-spin[data-v="grade"] i:nth-child(4) { animation-delay: 0.1s; }
+.kw-spin[data-v="grade"] i:nth-child(3), .kw-spin[data-v="grade"] i:nth-child(5), .kw-spin[data-v="grade"] i:nth-child(7) { animation-delay: 0.2s; }
+.kw-spin[data-v="grade"] i:nth-child(6), .kw-spin[data-v="grade"] i:nth-child(8) { animation-delay: 0.3s; }
+.kw-spin[data-v="grade"] i:nth-child(9) { animation-delay: 0.4s; }
+@keyframes kw-pula { 0%, 80%, 100% { transform: scale(0.5); opacity: 0.4; } 40% { transform: scale(1.1); opacity: 1; } }
+@keyframes kw-barra { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+@keyframes kw-onda { 0% { transform: scale(0.15); opacity: 0.9; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes kw-raio { from { opacity: 1; } to { opacity: 0.12; } }
+@keyframes kw-respira { 0%, 100% { transform: scale(0.6); } 50% { transform: scale(1.1); } }
+@keyframes kw-grade { 0%, 70%, 100% { transform: scale(1); opacity: 1; } 35% { transform: scale(0.2); opacity: 0.3; } }
+
+/* Esqueleto */
+.kw-esqueleto { display: block; max-width: 100%; background: color-mix(in srgb, var(--kw-texto-2) 18%, transparent); position: relative; overflow: hidden; }
+.kw-esqueleto::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--kw-fundo-campo) 70%, transparent), transparent); animation: kw-brilho 1.4s ease-in-out infinite; }
+@keyframes kw-brilho { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .kw-spin, .kw-spin i, .kw-prog-gira, .kw-prog-barra .kw-prog-preench, .kw-esqueleto::after { animation-duration: 3s !important; }
+}

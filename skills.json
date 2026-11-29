@@ -1,0 +1,31 @@
+{
+  "impeccable": {
+    "repo": "pbakaus/impeccable",
+    "versao": "skill-v4.12.0",
+    "commit": "e8bb44356318379e054dc61c46b1340060945d4f",
+    "licenca": "Apache-2.0",
+    "pastas": { ".claude/skills/impeccable": "skills/impeccable", ".claude/agents": "agents", "LICENSE": "skills/impeccable/LICENSE", "NOTICE.md": "skills/impeccable/NOTICE.md" }
+  },
+  "ponytail": {
+    "repo": "DietrichGebert/ponytail",
+    "versao": "v5.3.3",
+    "commit": "7801d061243d7b753bad0e0b3c057cd250b11755",
+    "licenca": "MIT",
+    "pastas": { "skills/ponytail": "skills/ponytail", "LICENSE": "skills/ponytail/LICENSE" }
+  },
+  "ux-heuristics": {
+    "repo": "wondelai/skills",
+    "versao": "c376781",
+    "commit": "c37678106e63ef1c5472d848fb3d8b8c5b33fafe",
+    "licenca": "MIT",
+    "pastas": { "plugins/ux-design/skills/ux-heuristics": "skills/ux-heuristics", "LICENSE": "skills/ux-heuristics/LICENSE" }
+  },
+  "design-taste-frontend": {
+    "repo": "Leonxlnx/taste-skill",
+    "versao": "v2.5.1",
+    "commit": "f6b76575f949707b4e3c37cd86cb44b0b98643e8",
+    "licenca": "MIT",
+    "so_site": true,
+    "pastas": { "skills/taste-skill": "skills/design-taste-frontend", "LICENSE": "skills/design-taste-frontend/LICENSE" }
+  }
+}

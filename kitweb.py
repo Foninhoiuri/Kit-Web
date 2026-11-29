@@ -1,668 +1,355 @@
-"""Kit Web: acha, no catálogo, bibliotecas, referências e ferramentas para projetos web, e guia a escolha por etapa e seção.
+"""Kit Web: direção, componentes e referências para projetos web. Cada parte funciona sozinha.
 
-Uso (Python 3.9+, só biblioteca padrão; funciona em qualquer IA ou terminal):
-  python kitweb.py briefing projeto.json [--trilha site|software]   cria o briefing da trilha
-  python kitweb.py entrevista --briefing projeto.json              o que falta perguntar
-  python kitweb.py ux [--trilha site|software]                     fundamentos de UX/UI (o piso de todo projeto)
-  python kitweb.py recriar ID                                      componente pago: só referência, recriar limpo
-  python kitweb.py guia --briefing projeto.json [--secao hero]     roteiro da trilha, ou atalhos de uma seção
-  python kitweb.py buscar fundo animado [--stack vue] [--categoria componentes] [--gratis] [--n 8]
-  python kitweb.py listar [--categoria referencia]
-  python kitweb.py ver reactbits
-  python kitweb.py categorias | secoes
-  python kitweb.py adicionar --id x --nome X --url https://... --categoria componentes [--stack react,tailwind]
-                   [--acesso gratis] [--licenca MIT] [--tags hero,cards] [--resumo "..."] [--cuidado "..."]
-  python kitweb.py checar          confere se cada URL ainda responde
-  python kitweb.py teste           autoteste do catálogo e da busca
-Qualquer comando de leitura aceita --json (saída para outra IA).
-Palavras: site, landing page, sistema, painel, app, software, projeto web, componentes, biblioteca de UI, animação, referência de design, shader.
+Uso (Python 3.9+, só biblioteca padrão):
+  python kitweb.py instalar PASTA [--site]     põe tudo dentro do projeto: skills, gancho, método, componentes
+  python kitweb.py estado [PASTA]              em que etapa o projeto está e o que falta
+  python kitweb.py buscar TERMOS               peça pronta: da casa e do acervo, em português, com o comando de instalar
+  python kitweb.py componentes [--ver ID | --copiar PASTA]
+  python kitweb.py referencias [TERMOS | --ver ID]
+  python kitweb.py adicionar --id x --nome X --url https://... --categoria referencia [--licenca MIT] [--tags a,b] [--resumo "..."]
+  python kitweb.py manter                      renova o acervo, confere links e avisa skill com versão nova
+  python kitweb.py teste
 """
 import argparse
+import io
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
-import unicodedata
+import tarfile
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
-CATALOGO = Path(__file__).resolve().parent / "catalogo.json"
-ACESSOS = {"gratis", "gratis+pro", "freemium", "pago", "conferir"}
-ORDEM_ACESSO = {"gratis": 0, "gratis+pro": 1, "freemium": 2, "conferir": 3, "pago": 4}
+import acervo
+import direcao
+
+KIT = Path(__file__).resolve().parent
+CATALOGO = KIT / "catalogo.json"
+CACHE = Path.home() / ".kitweb"
+INI, FIM = "<!-- kit-web -->", "<!-- /kit-web -->"
+ACESSOS = ("gratis", "gratis+pro", "freemium", "pago", "conferir")
 
 
-def carregar():
-    return json.loads(CATALOGO.read_text(encoding="utf-8"))
+def baixar(url):
+    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "KitWeb"}), timeout=180).read()
 
 
-def salvar(dados):
-    CATALOGO.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+# ── direção ────────────────────────────────────────────
+def skill(nome, s):
+    """Pasta da skill na versão fixada (commit exato), baixada uma vez por máquina."""
+    alvo = CACHE / ("%s-%s" % (nome, s["commit"][:12]))
+    if not alvo.is_dir():
+        tmp = alvo.with_suffix(".tmp")
+        shutil.rmtree(tmp, ignore_errors=True)
+        with tarfile.open(fileobj=io.BytesIO(baixar("https://codeload.github.com/%s/tar.gz/%s" % (s["repo"], s["commit"])))) as t:
+            for m in t.getmembers():
+                rel = m.name.partition("/")[2]
+                destino = next((para + rel[len(de):] for de, para in s["pastas"].items() if rel == de or rel.startswith(de + "/")), None)
+                if m.isfile() and destino and ".." not in Path(destino).parts:
+                    p = tmp / destino
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_bytes(t.extractfile(m).read())
+                    p.chmod(0o755 if m.mode & 0o100 else 0o644)
+        tmp.rename(alvo)
+    return alvo
 
 
-def plano(texto):
-    return "".join(c for c in unicodedata.normalize("NFD", str(texto).casefold()) if unicodedata.category(c) != "Mn")
+def bloco(arquivo, corpo):
+    """Grava o trecho do Kit num arquivo do projeto sem tocar no resto."""
+    s = direcao.ler(arquivo)
+    novo = "%s\n%s\n%s" % (INI, corpo.strip(), FIM)
+    s = re.sub(re.escape(INI) + ".*?" + re.escape(FIM), lambda _: novo, s, flags=re.S) if INI in s else (s.rstrip() + "\n\n" + novo).lstrip() + "\n"
+    arquivo.write_text(s, encoding="utf-8", newline="\n")
 
 
-def termos(texto):
-    return [t for t in re.findall(r"[a-z0-9+.-]+", plano(texto)) if len(t) >= 2]
+def ligar_gancho(pasta, script):
+    alvo = pasta / ".claude/settings.json"
+    d = json.loads(direcao.ler(alvo) or "{}")
+    cmd = 'py -X utf8 "$CLAUDE_PROJECT_DIR/{0}" 2>/dev/null || python3 -X utf8 "$CLAUDE_PROJECT_DIR/{0}" 2>/dev/null || true'.format(script)
+    ferr = "Write|Edit|MultiEdit|Bash|PowerShell"
+    for ev in ("SessionStart", "UserPromptSubmit", "SubagentStart", "PreToolUse", "PostToolUse", "Stop"):
+        grupos = d.setdefault("hooks", {}).setdefault(ev, [])
+        grupos[:] = [g for g in grupos if not any(re.search(r"/(gancho|direcao)\.py", h.get("command", "")) for h in g.get("hooks", []))]
+        if ev != "PostToolUse":
+            g = {"hooks": [{"type": "command", "command": cmd, "timeout": 10, "shell": "bash"}]}
+            grupos.append({"matcher": ferr, **g} if ev == "PreToolUse" else g)
+        if not grupos:
+            del d["hooks"][ev]
+    alvo.parent.mkdir(parents=True, exist_ok=True)
+    alvo.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
-def filtrar(itens, stack=None, categoria=None, gratis=False):
-    out = []
-    for i in itens:
-        if categoria and i["categoria"] != categoria:
+def bash():
+    """O Bash de verdade; no Windows o `bash` do PATH costuma ser o do WSL."""
+    if os.name != "nt":
+        return shutil.which("bash")
+    git = shutil.which("git")
+    achados = [Path(git).resolve().parents[1] / "bin/bash.exe"] if git else []
+    achados += [Path(os.environ.get(v, "C:/")) / "Git/bin/bash.exe" for v in ("ProgramFiles", "LOCALAPPDATA")]
+    return next((str(p) for p in achados if p.is_file()), None)
+
+
+def navegador():
+    bases = [os.environ.get(v, "") for v in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA")]
+    fixos = [Path(b) / r for b in bases if b for r in ("Google/Chrome/Application/chrome.exe", "Microsoft/Edge/Application/msedge.exe")]
+    fixos.append(Path("/Applications/Google Chrome.app"))
+    return next((str(p) for p in fixos if p.exists()), None) or next(filter(None, map(shutil.which, ("google-chrome", "chromium", "chromium-browser", "chrome"))), None)
+
+
+def requisitos():
+    """(nome, achou, para que serve) do que o Kit usa e não instala sozinho."""
+    no = shutil.which("node")
+    v = subprocess.run([no, "--version"], capture_output=True, text=True).stdout.strip() if no else ""
+    num = tuple(int(x) for x in re.findall(r"\d+", v)[:2])
+    return [("Python", sys.version.split()[0] if shutil.which("py") or shutil.which("python3") else "", "`py` ou `python3` no PATH, para os ganchos"),
+            ("Bash", bash(), "ganchos e Impeccable (no Windows vem com o Git)"),
+            ("Node 22.12+", v if num >= (22, 12) else "", "React e Vite%s" % (" (achei %s)" % v if v else "")),
+            ("npm", shutil.which("npm"), "dependências do projeto"),
+            ("Navegador", navegador(), "capturas da etapa 6 (Chrome, Edge ou Chromium)")]
+
+
+def preparar_front(pasta):
+    """Pasta nova ganha a base React; projeto React existente ganha o que faltar. Devolve o erro, se houver."""
+    raiz = next((p for p in [pasta] + [pasta / n for n in ("web", "frontend", "client", "site", "app")] if (p / "package.json").is_file()), None)
+    modelo = json.loads(direcao.ler(KIT / "base/package.json") or "{}")
+    if not raiz:
+        codigo = [p.name for p in pasta.iterdir() if not p.name.startswith(".") and p.suffix.lower() not in (".md", ".png", ".jpg", ".jpeg", ".svg", ".pdf", ".txt") and p.name not in ("marca", "docs")]
+        if codigo or not modelo:
+            print("Front: pasta com código e sem package.json; nada criado. Crie o front e rode `instalar` de novo.")
+            return
+        shutil.copytree(KIT / "base", pasta, dirs_exist_ok=True)
+        shutil.copytree(pasta_kit(), pasta / "src/kit", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.teste.ts"))
+        print("Front: base React + Vite criada, componentes em src/kit.")
+        raiz, faltam = pasta, []
+    else:
+        try:
+            pac = json.loads(direcao.ler(raiz / "package.json"))
+        except ValueError:
+            return "package.json inválido"
+        tem = {**pac.get("dependencies", {}), **pac.get("devDependencies", {}), **pac.get("peerDependencies", {})}
+        if "react" not in tem:
+            print("Front: package.json sem React; os componentes da casa são React. Nenhum pacote foi acrescentado.")
+            return
+        faltam = ["react-dom"] if "react-dom" not in tem and "react-native" not in tem else []
+    travas = {"pnpm-lock.yaml": "pnpm", "yarn.lock": "yarn", "bun.lock": "bun", "bun.lockb": "bun"}
+    ger = next((g for f, g in travas.items() if (raiz / f).is_file()), "npm")
+    if (raiz / "node_modules").is_dir() and not faltam:
+        return print("Front: dependências já instaladas (%s)." % raiz.name)
+    exe = shutil.which(ger)
+    if not exe:
+        return "%s não encontrado para instalar as dependências" % ger
+    cmd = [exe, "add" if ger != "npm" and faltam else "install"] + faltam + (["--no-fund", "--no-audit"] if ger == "npm" else [])
+    print("Front: %s" % " ".join([ger] + cmd[1:]), flush=True)
+    if subprocess.run(cmd, cwd=raiz).returncode:
+        return "`%s install` falhou em %s" % (ger, raiz)
+
+
+def motor(pasta):
+    """Baixa agora o motor do Impeccable (conferido por SHA-256), em vez de na primeira tela. Devolve o erro, se houver."""
+    b = bash()
+    if not b:
+        return "motor do Impeccable não instalado: falta o Bash"
+    try:
+        r = subprocess.run([b, (pasta / ".claude/skills/impeccable/scripts/impeccable").as_posix(), "engine-probe"], cwd=pasta, capture_output=True, text=True, timeout=300)
+    except subprocess.TimeoutExpired:
+        return "motor do Impeccable: o download demorou demais"
+    if not r.stdout.startswith("impeccable-engine"):
+        return "motor do Impeccable: " + (r.stderr or r.stdout).strip()[-200:]
+    print("motor %s" % r.stdout.strip())
+
+
+def cmd_instalar(a):
+    pasta = Path(a.pasta).resolve()
+    if not pasta.is_dir() or pasta == KIT:
+        sys.exit("Pasta de projeto inválida: %s" % pasta)
+    if a.so_gancho:  # pasta que hospeda vários projetos (Jarvis): usa o Kit daqui, sem copiar nada
+        ligar_gancho(pasta, Path(os.path.relpath(KIT / "direcao.py", pasta)).as_posix())
+        return print("Gancho ligado em %s" % pasta)
+    for nome, s in json.loads(direcao.ler(KIT / "skills.json")).items():
+        if s.get("so_site") and not a.site:
             continue
-        if stack and stack not in i["stack"] and "qualquer" not in i["stack"]:
-            continue
-        if gratis and i["acesso"] not in ("gratis", "gratis+pro"):
-            continue
-        out.append(i)
-    return out
+        shutil.copytree(skill(nome, s), pasta / ".claude", dirs_exist_ok=True)
+        print("skill %s %s (%s)" % (nome, s["versao"], s["licenca"]))
+    dentro = pasta / ".claude/kitweb"
+    if (KIT / "base").is_dir() and KIT != dentro:
+        shutil.copytree(KIT / "base", dentro / "base", dirs_exist_ok=True)
+    dentro.mkdir(parents=True, exist_ok=True)
+    origem = KIT / "componentes" if (KIT / "componentes").is_dir() else KIT
+    for p in [KIT / n for n in ("kitweb.py", "direcao.py", "acervo.py", "acervo.json", "catalogo.json", "skills.json", "DIRECAO.md")] + [origem / "docs.json"]:
+        if p.resolve() != (dentro / p.name).resolve():
+            shutil.copy2(p, dentro / p.name)
+    if (origem / "kit").resolve() != (dentro / "kit").resolve():
+        shutil.copytree(origem / "kit", dentro / "kit", dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.teste.ts"))
+    ligar_gancho(pasta, ".claude/kitweb/direcao.py")
+    corpo = """## Kit Web: como se faz interface neste projeto
+
+Antes de qualquer tela, leia `.claude/kitweb/DIRECAO.md` e siga as etapas na ordem; `python .claude/kitweb/kitweb.py estado` diz onde
+o projeto está. Identidade, direção de arte e o símbolo animado fazem parte do método: não espere ninguém pedir. Reutilize antes de
+criar (`kitweb.py buscar`). Conte o caminho: o que entendeu e o que vem, e uma linha ao fechar cada etapa. Código pelo Ponytail.
+Skills em `.claude/skills`: impeccable (direção e revisão), ponytail (código), ux-heuristics%s.""" % (", design-taste-frontend (só site)" if a.site else "")
+    bloco(pasta / "CLAUDE.md", corpo)
+    bloco(pasta / "AGENTS.md", corpo)
+    ign = pasta / ".gitignore"
+    linhas = direcao.ler(ign).splitlines()
+    novas = [x for x in ("node_modules/", "dist/", ".env", ".env.*", "!.env.example", ".claude/skills/", ".claude/agents/impeccable-*", ".claude/kitweb/", ".impeccable/config.local.json") if x not in linhas]
+    if novas:
+        ign.write_text("\n".join(linhas + novas) + "\n", encoding="utf-8", newline="\n")
+    erros = [e for e in (motor(pasta), preparar_front(pasta)) if e]
+    print("\nRequisitos:")
+    for nome, achou, para in requisitos():
+        print("  %s %s" % ("ok   " if achou else "FALTA", nome if achou else "%s: %s" % (nome, para)))
+        if not achou:
+            erros.append("falta " + nome)
+    print("\nInstalado em %s. Reinstalar atualiza. Abra uma sessão nova da IA nessa pasta.\n" % pasta)
+    cmd_estado(a)
+    if erros:
+        sys.exit("\nInstalação incompleta:\n- " + "\n- ".join(erros))
 
 
-def pontuar(item, busca):
-    campos = {"nome": 4, "tags": 3, "categoria": 2, "resumo": 1, "stack": 1}
-    total = 0
-    for t in busca:
-        raiz = t[:5]
-        for campo, peso in campos.items():
-            valor = item.get(campo, "")
-            texto = " ".join(valor) if isinstance(valor, list) else valor
-            if any(p.startswith(raiz) for p in termos(texto)):
-                total += peso
-    return total
+def cmd_estado(a):
+    pasta = Path(a.pasta).resolve()
+    for n, f in direcao.medir(pasta):
+        print("%-12s %s" % (n, "ok" if not f else "falta: " + "; ".join(f)))
+    rev = pasta / ".impeccable/review"
+    print("%-12s %d captura(s)%s" % ("6 Conferir", len([p for p in rev.rglob("*") if p.suffix in (".png", ".jpg", ".jpeg", ".webp")]) if rev.is_dir() else 0,
+                                     ", com veredito" if (rev / "veredito.md").is_file() else ", sem veredito"))
+    print("%-12s %s" % ("7 Registrar", "ok" if (pasta / "DESIGN.md").is_file() else "falta DESIGN.md"))
 
 
-def ordenar(itens, pontos=None):
-    pontos = pontos or {}
-    return sorted(itens, key=lambda i: (-pontos.get(i["id"], 0), not i.get("em_uso"), ORDEM_ACESSO.get(i["acesso"], 9), i["nome"].casefold()))
+# ── componentes ────────────────────────────────────────
+def pasta_kit():
+    return KIT / "componentes/kit" if (KIT / "componentes/kit").is_dir() else KIT / "kit"
 
 
-RECRIAVEIS = ("componentes", "comunidade", "animacao", "shaders-3d", "graficos", "experimento")
+def cmd_componentes(a):
+    docs = direcao.dados("docs.json")
+    if a.ver:
+        c = docs.get(a.ver) or sys.exit("Ids: " + ", ".join(docs))
+        print("# %s (%s)\n%s\n\n%s\n\n%s\n" % (c["nome"], c["categoria"], c["descricao"], c["importar"], c["uso"]))
+        return print("\n".join("  %s: %s (padrão %s) — %s" % tuple(p) for p in c["props"]))
+    if a.copiar:
+        destino = Path(a.copiar) / "kit"
+        shutil.copytree(pasta_kit(), destino, dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.teste.ts"))
+        return print("Copiado para %s. Importe './kit/kit.css' uma vez; a cor da marca entra em --kw-acento. Não edite a cópia." % destino)
+    for i, c in docs.items():
+        print("%-16s %s" % (i, c["nome"]))
 
 
-def recriavel(i):
-    """Componente pago (ou com parte Pro): entra só como referência e é recriado limpo."""
-    return i["categoria"] in RECRIAVEIS and i["acesso"] in ("pago", "gratis+pro", "freemium")
+def cmd_buscar(a):
+    texto = " ".join(a.termos)
+    casa = [(i, c) for i, c in direcao.dados("docs.json").items() if acervo.partes(i + " " + c["nome"]) & acervo.partes(texto)]
+    for i, c in casa:
+        print("kit:%s — %s" % (i, c["nome"]))
+    for i in acervo.buscar(texto, a.n):
+        print("acervo:%s — %s\n    %s" % (i["id"], i["resumo"], acervo.instalar(i)))
+
+
+# ── referências ────────────────────────────────────────
+def catalogo():
+    return json.loads(direcao.ler(CATALOGO))
 
 
 def linha(i):
-    uso = " [em uso]" if i.get("em_uso") else ""
-    aviso = "  ! " + i["cuidado"] if i.get("cuidado") else ""
-    if recriavel(i):
-        aviso += "\n  >> %s: só referência; recrie limpo com as skills: python kitweb.py recriar %s" % (
-            "Pago" if i["acesso"] == "pago" else "Parte paga", i["id"])
-    return "- %s (%s)%s — %s | %s | %s\n  %s%s" % (i["nome"], i["id"], uso, i["acesso"], i["licenca"], ", ".join(i["stack"]), i["url"], ("\n  " + i["resumo"]) + aviso if i.get("resumo") else aviso)
-
-
-def mostrar(itens, como_json):
-    if como_json:
-        print(json.dumps(itens, ensure_ascii=False, indent=2))
-    elif not itens:
-        print("Nada encontrado. Tente outro termo, tire filtros ou rode `secoes`/`categorias`.")
-    else:
-        print("\n".join(linha(i) for i in itens))
-
-
-def cmd_buscar(a, d):
-    busca = termos(" ".join(a.termos))
-    base = filtrar(d["itens"], a.stack, a.categoria, a.gratis)
-    pontos = {i["id"]: pontuar(i, busca) for i in base}
-    achados = [i for i in ordenar(base, pontos) if pontos[i["id"]] > 0][: a.n]
-    mostrar(achados, a.json)
-
-
-def cmd_listar(a, d):
-    itens = ordenar(filtrar(d["itens"], a.stack, a.categoria, a.gratis))
-    if a.json:
-        return mostrar(itens, True)
-    for cat, desc in d["categorias"].items():
-        grupo = [i for i in itens if i["categoria"] == cat]
-        if grupo:
-            print("\n## %s — %s\n%s" % (cat, desc, "\n".join(linha(i) for i in grupo)))
-
-
-def cmd_ver(a, d):
-    item = next((i for i in d["itens"] if i["id"] == a.id), None)
-    if not item:
-        sys.exit("Item '%s' não existe. Use buscar." % a.id)
-    print(json.dumps(item, ensure_ascii=False, indent=2) if a.json else linha(item))
-
-
-def por_tags(itens, tags, n):
-    pontos = {i["id"]: len(set(i["tags"]) & set(tags)) for i in itens}
-    return [i for i in ordenar(itens, pontos) if pontos[i["id"]] > 0][:n]
-
-
-NAO_COMPONENTE = ("referencia", "skill-ia", "design-md", "geracao-ia", "servico")
-INTENSOS = {"shader", "3d", "particulas"}
-
-
-def ler_briefing(caminho):
-    if not caminho:
-        return {}
-    try:
-        return json.loads(Path(caminho).read_text(encoding="utf-8"))
-    except (OSError, ValueError) as e:
-        sys.exit("Briefing ilegível (%s): %s" % (caminho, e))
-
-
-def vazio(v):
-    return v is None or (isinstance(v, (str, list, dict)) and not (v.strip() if isinstance(v, str) else v))
-
-
-def como_lista(v):
-    return [plano(x).strip() for x in (v if isinstance(v, list) else str(v or "").split(",")) if str(x).strip()]
-
-
-TRILHAS = ("site", "software")
-
-
-def trilha_de(d, b, pedida=None):
-    """Trilha do projeto: a pedida na linha de comando, a do briefing, a do tipo de projeto ou 'site'."""
-    for t in (pedida, b.get("trilha"), d.get("trilha_do_tipo", {}).get(plano(b.get("tipo", "")).strip())):
-        if t and plano(t).strip() in TRILHAS:
-            return plano(t).strip()
-    return "site"
-
-
-def da_trilha(lista, trilha):
-    return [x for x in lista if trilha in x.get("trilhas", TRILHAS)]
-
-
-def pendentes(d, b, trilha=None):
-    out = []
-    trilha = trilha or trilha_de(d, b)
-    for q in da_trilha(d["entrevista"], trilha):
-        v = b.get(q["id"])
-        if q["id"] == "referencias":
-            minimo = q.get("minimo", 3)
-            if len(v or []) < minimo:
-                out.append({**q, "situacao": "tem %d de %d" % (len(v or []), minimo)})
-            elif any(isinstance(r, dict) and vazio(r.get("olhar")) for r in v):
-                out.append({**q, "situacao": "falta dizer o que olhar em cada uma"})
-        elif vazio(v):
-            out.append({**q, "situacao": "sem resposta"})
-    for q in out:
-        if "%s" in q["pergunta"]:
-            q["pergunta"] = q["pergunta"] % ", ".join(d["tipos"])
-    return sorted(out, key=lambda q: not q["obrigatoria"])
-
-
-def sem_estudo(b):
-    """Referências do briefing que ainda não foram estudadas (abertas, roladas e descritas em 'estudo')."""
-    return [r.get("url", "?") if isinstance(r, dict) else str(r) for r in (b.get("referencias") or [])
-            if not (isinstance(r, dict) and not vazio(r.get("estudo")))]
-
-
-def sem_conceito(b, secoes):
-    """O que falta no conceito: a metáfora e o papel de cada seção dentro dela."""
-    c = b.get("conceito") or {}
-    if vazio(c.get("metafora")):
-        return ["metafora"]
-    mapa = {plano(k).strip(): v for k, v in (c.get("secoes") or {}).items()}
-    return [s for s in secoes if vazio(mapa.get(s))]
-
-
-CAMPOS_ARTE = ("fundo", "elemento", "passagem", "microinteracoes")
-
-
-def sem_direcao(b, por_secao=True):
-    """O que falta na direção de arte: o plano geral e, em site, fundo, elemento, passagem e microinterações de cada seção."""
-    da = b.get("direcao_arte") or {}
-    geral = da.get("geral")
-    falta = ["geral"] if vazio(geral) or (isinstance(geral, dict) and all(vazio(x) for x in geral.values())) else []
-    if not por_secao:
-        return falta
-    secoes = da.get("secoes") or {}
-    if not secoes:
-        return falta + ["secoes"]
-    for nome, plano_s in secoes.items():
-        buracos = [c for c in CAMPOS_ARTE if vazio((plano_s or {}).get(c))]
-        if buracos:
-            falta.append("%s (%s)" % (nome, ", ".join(buracos)))
-    return falta
-
-
-CAMPOS_TELA = ("objetivo", "acoes", "estados")
-
-
-def sem_telas(b):
-    """Software: telas planejadas com objetivo, ações e estados."""
-    telas = b.get("telas") or {}
-    if not telas:
-        return ["telas"]
-    return ["%s (%s)" % (n, ", ".join(c for c in CAMPOS_TELA if vazio((p or {}).get(c))))
-            for n, p in telas.items() if any(vazio((p or {}).get(c)) for c in CAMPOS_TELA)]
-
-
-def papel(b, secao):
-    mapa = {plano(k).strip(): v for k, v in ((b.get("conceito") or {}).get("secoes") or {}).items()}
-    return mapa.get(secao, "")
-
-
-def contexto(a, d, b):
-    """Junta filtros da linha de comando com o briefing; a linha de comando vence."""
-    stacks = {s for i in d["itens"] for s in i["stack"]} - {"qualquer"}
-    stack = a.stack or next((t for t in termos(b.get("stack", "")) if t in stacks), None)
-    gratis = a.gratis or (bool(b) and not plano(b.get("aceita_pago", "")).strip().startswith("sim"))
-    secoes = como_lista(b.get("secoes")) or d["tipos"].get(plano(b.get("tipo", "")).strip(), [])
-    calmo = plano(b.get("efeitos", "")).startswith("calm")
-    return stack, gratis, [s for s in secoes if s in d["secoes"]], calmo
-
-
-def escolher_secao(d, itens, secao, n, calmo):
-    base = [i for i in itens if i["categoria"] not in NAO_COMPONENTE and not (calmo and INTENSOS & set(i["tags"]))]
-    return por_tags(base, d["secoes"][secao], n)
-
-
-def skills_da(etapa, trilha):
-    """Skills obrigatórias da etapa; 'nome@site' vale só na trilha site."""
-    return [s.split("@")[0] for s in etapa.get("skills", []) if "@" not in s or s.split("@")[1] == trilha]
-
-
-def sem_ux(d, b, trilha):
-    feitas = set(b.get("ux_aplicado") or {})
-    todas = dict.fromkeys(s for e in da_trilha(d["etapas"], trilha) for s in skills_da(e, trilha))
-    return [s for s in todas if s not in feitas]
-
-
-def cmd_recriar(a, d):
-    item = next((i for i in d["itens"] if i["id"] == a.id), None) if a.id else None
-    if a.id and not item:
-        sys.exit("Item '%s' não existe. Use buscar." % a.id)
-    r = d["recriar"]
-    if a.json:
-        return print(json.dumps({"item": item, **r}, ensure_ascii=False, indent=2))
-    if item:
-        print("# Recriar limpo a partir de %s (%s)\nReferência: %s\n" % (item["nome"], item["acesso"], item["url"]))
-    print(r["regra"] + "\n")
-    print("\n".join("%d. %s" % (n, p.replace("<id>", item["id"] if item else "<id>")) for n, p in enumerate(r["passos"], 1)))
-    print("\nSkills: " + ", ".join(r["skills"]))
-
-
-def fundamentos(d, trilha=None):
-    return [g for g in d["fundamentos"]["grupos"] if not trilha or trilha in g.get("trilhas", TRILHAS)]
-
-
-def mostrar_fundamentos(grupos):
-    for g in grupos:
-        print("### %s" % g["grupo"])
-        print("\n".join("- " + r for r in g["regras"]))
-
-
-def cmd_ux(a, d):
-    trilha = plano(a.trilha).strip() if a.trilha else None
-    grupos = fundamentos(d, trilha)
-    if a.json:
-        return print(json.dumps({"sobre": d["fundamentos"]["_sobre"], "grupos": grupos,
-                                 "fontes": [i for i in d["itens"] if i["categoria"] == "ux-base"]}, ensure_ascii=False, indent=2))
-    print("# Fundamentos de UX/UI%s\n%s\n" % (" (trilha %s)" % trilha if trilha else "", d["fundamentos"]["_sobre"]))
-    mostrar_fundamentos(grupos)
-    print("\nFontes e skills (categoria ux-base):\n" + "\n".join(linha(i) for i in ordenar([i for i in d["itens"] if i["categoria"] == "ux-base"])))
-
-
-def cmd_guia(a, d):
-    b = ler_briefing(a.briefing)
-    stack, gratis, secoes, calmo = contexto(a, d, b)
-    # pagos recriáveis ficam no guia como referência (marcados por linha()); o resto pago sai se não aceita pago
-    itens = [i for i in filtrar(d["itens"], stack) if not gratis or i["acesso"] in ("gratis", "gratis+pro") or recriavel(i)]
-    if a.secao:
-        secao = plano(a.secao)
-        if secao not in d["secoes"]:
-            sys.exit("Seção desconhecida. Opções: " + ", ".join(d["secoes"]))
-        achados = escolher_secao(d, itens, secao, a.n, calmo)
-        if a.json:
-            return mostrar(achados, True)
-        print("Seção %s (tags: %s)%s:" % (secao, ", ".join(d["secoes"][secao]), " stack " + stack if stack else ""))
-        return mostrar(achados, False)
-    trilha = trilha_de(d, b, getattr(a, "trilha", None))
-    falta = pendentes(d, b, trilha) if b else []
-    roteiro = []
-    for n, etapa in enumerate(da_trilha(d["etapas"], trilha), 1):
-        etapa = {**etapa, "titulo": "%d. %s" % (n, etapa["titulo"])}
-        e = {**etapa, "itens": []}
-        if etapa.get("por_secao"):
-            e["secoes"] = {s: escolher_secao(d, itens, s, 2, calmo) for s in secoes}
-        elif etapa.get("so_se_pedido"):
-            pedido = termos(" ".join(como_lista(b.get("servicos"))))
-            cands = [i for i in itens if i["categoria"] in etapa["categorias"]]
-            e["itens"] = [i for i in ordenar(cands) if pedido and pontuar(i, pedido) > 0][: a.n]
-        else:
-            e["itens"] = ordenar([i for i in itens if i["categoria"] in etapa["categorias"]])[: None if etapa.get("fundamentos") else a.n]
-        if etapa["categorias"] == ["referencia"] and b:
-            e["do_briefing"] = b.get("referencias") or []
-        if etapa.get("fundamentos"):
-            e["regras"] = fundamentos(d, trilha)
-        e["skills"] = skills_da(etapa, trilha)
-        roteiro.append(e)
-    ux_falta = sem_ux(d, b, trilha) if b else []
-    estudar = sem_estudo(b)
-    site = trilha == "site"
-    conceito_falta = sem_conceito(b, secoes) if b and site else []
-    arte_falta = sem_direcao(b, por_secao=site) if b else []
-    telas_falta = sem_telas(b) if b and not site else []
-    if a.json:
-        return print(json.dumps({"pendentes": falta, "sem_estudo": estudar, "conceito": b.get("conceito"), "sem_conceito": conceito_falta, "direcao_arte": b.get("direcao_arte"), "sem_direcao_arte": arte_falta, "telas": b.get("telas"), "sem_telas": telas_falta, "sem_skills_ux": ux_falta, "recriar": d["recriar"], "trilha": trilha, "stack": stack, "so_gratis": gratis, "secoes": secoes, "roteiro": roteiro}, ensure_ascii=False, indent=2))
-    if b:
-        obrig = [q for q in falta if q["obrigatoria"]]
-        print("# %s — %s | trilha %s | stack %s | %s | seções: %s" % (b.get("nome") or "projeto sem nome", b.get("tipo") or "tipo ?", trilha, stack or "?",
-              "pagos só como referência (recriar limpo)" if gratis else "pago liberado; componente pago ainda se recria limpo", ", ".join(secoes) or "?"))
-        if obrig:
-            print("! Entreviste antes: %d pergunta(s) obrigatória(s) sem resposta (%s). Rode `entrevista --briefing`."
-                  % (len(obrig), ", ".join(q["id"] for q in obrig)))
-        if conceito_falta:
-            print("! Defina o conceito antes de construir: %s" % (
-                "falta a metáfora" if conceito_falta == ["metafora"] else "seções sem papel no conceito: " + ", ".join(conceito_falta)))
-        if arte_falta:
-            print("! Planeje a direção %s antes de construir: falta %s" % ("de arte" if site else "visual do sistema", "; ".join(arte_falta)))
-        if telas_falta:
-            print("! Planeje tarefas e telas antes de construir: falta %s" % "; ".join(telas_falta))
-        if ux_falta:
-            print("! Skills de UI/UX ainda não aplicadas (%d): %s. Aplique cada uma na sua etapa e grave em ux_aplicado.<skill> o que ela mudou; não entregue com pendência."
-                  % (len(ux_falta), ", ".join(ux_falta)))
-        if estudar:
-            print("! Estude antes de construir (pesa mais que Impeccable e Taste): %d referência(s) sem 'estudo': %s"
-                  % (len(estudar), ", ".join(estudar)))
-    for e in roteiro:
-        print("\n## %s\n%s" % (e["titulo"], e["dica"]))
-        if e["skills"]:
-            feitas = set((b.get("ux_aplicado") or {}) if b else ())
-            print("Aplicar (obrigatório): " + ", ".join(s + (" [feito]" if s in feitas else "") for s in e["skills"]))
-        if e.get("regras"):
-            mostrar_fundamentos(e["regras"])
-            print("Para aprofundar e revisar:")
-        if "do_briefing" in e:
-            refs = e["do_briefing"]
-            print("Do briefing (%d):" % len(refs))
-            for r in refs:
-                print("  * %s — %s" % (r.get("url"), r.get("olhar") or "o que olhar?") if isinstance(r, dict) else "  * %s" % r)
-            print("Onde buscar mais:")
-        if e.get("conceito") and b:
-            c = b.get("conceito") or {}
-            print("Conceito: %s" % (c.get("metafora") or "(não definido)"))
-            if c.get("por_que"):
-                print("Por quê: %s" % c["por_que"])
-            for s in secoes:
-                print("  * %s: %s" % (s, papel(b, s) or "(sem papel definido)"))
-        if e.get("telas") and b:
-            for nome, pt in (b.get("telas") or {}).items():
-                print("  ### %s" % nome)
-                for c, val in (pt or {}).items():
-                    print("    %s: %s" % (c, val if not isinstance(val, list) else "; ".join(map(str, val))))
-        if (e.get("direcao") or e.get("direcao_sistema")) and b:
-            da = b.get("direcao_arte") or {}
-            geral = da.get("geral") or {}
-            for k, val in (geral.items() if isinstance(geral, dict) else [("geral", geral)]):
-                print("  %s: %s" % (k, val if not isinstance(val, list) else "; ".join(map(str, val))))
-            for nome, plano_s in ((da.get("secoes") or {}).items() if e.get("direcao") else []):
-                print("  ### %s" % nome)
-                for c in CAMPOS_ARTE + tuple(k for k in (plano_s or {}) if k not in CAMPOS_ARTE):
-                    if (plano_s or {}).get(c):
-                        print("    %s: %s" % (c, plano_s[c]))
-        if "secoes" in e:
-            if not e["secoes"]:
-                print("(sem seções: passe --briefing com tipo/secoes, ou use --secao)")
-            for s, grupo in e["secoes"].items():
-                print("\n### %s" % s)
-                if papel(b, s):
-                    print("Papel no conceito: %s" % papel(b, s))
-                print("\n".join(linha(i) for i in grupo) or "(nada no catálogo para esta seção)")
-        elif e.get("so_se_pedido") and not e["itens"]:
-            print("(nada no catálogo para: %s)" % b["servicos"] if b.get("servicos") else "(nada pedido em 'servicos' no briefing)")
-        if e["itens"]:
-            print("\n".join(linha(i) for i in e["itens"]))
-        if e.get("so_se_pedido") and b.get("midia"):
-            n = sum(s.get("status", "planejado") == "planejado" for s in b["midia"])
-            print("Mídia: %d espaço(s), %d ainda por gerar. Prompts prontos: python kitweb.py midia --briefing <arquivo>" % (len(b["midia"]), n))
-    if not b:
-        print("\nSem briefing o guia é genérico. Comece por: python kitweb.py briefing projeto.json && python kitweb.py entrevista --briefing projeto.json")
-
-
-def cmd_briefing(a, d):
-    destino = Path(a.arquivo)
-    if destino.exists():
-        sys.exit("%s já existe; edite ou rode entrevista --briefing nele." % destino)
-    trilha = plano(a.trilha or "site").strip()
-    modelo = {"trilha": trilha} | {q["id"]: ([] if q["id"] == "referencias" else "") for q in da_trilha(d["entrevista"], trilha)}
-    modelo["referencias"] = [{"url": "", "olhar": "", "estudo": ""}]
-    modelo["ux_aplicado"] = {}
-    if trilha == "site":
-        modelo["conceito"] = {"metafora": "", "por_que": "", "opcoes": {"literais": [], "nao_literais": []}, "secoes": {}}
-        modelo["direcao_arte"] = {"geral": {"mundo": "", "paleta": "", "materiais": "", "luz": "", "camera": "", "ritmo": "", "modelos": []},
-                                  "secoes": {"Hero": {c: "" for c in CAMPOS_ARTE} | {"pequenos_elementos": ""}}}
-    else:
-        modelo["telas"] = {"Tela principal": {"objetivo": "", "dados": "", "acoes": "", "estados": "vazio, carregando, erro, sucesso, sem permissão"}}
-        modelo["direcao_arte"] = {"geral": {"tokens": "", "densidade": "", "tipografia": "", "icones": "", "modo": ""}}
-    destino.write_text(json.dumps(modelo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("Briefing criado em %s. Agora: python kitweb.py entrevista --briefing %s" % (destino, destino))
-
-
-STATUS_MIDIA = ("planejado", "gerado", "aplicado")
-
-
-def cmd_midia(a, d):
-    b = ler_briefing(a.briefing)
-    slots = b.setdefault("midia", [])
-    if a.marcar:
-        sid, status = a.marcar
-        slot = next((s for s in slots if s.get("id") == sid), None)
-        if not slot or status not in STATUS_MIDIA:
-            sys.exit("Use --marcar <id existente> <%s>" % "|".join(STATUS_MIDIA))
-        slot["status"] = status
-        if a.arquivo:
-            slot["arquivo"] = a.arquivo
-        Path(a.briefing).write_text(json.dumps(b, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        return print("%s: %s%s. %s" % (sid, status, " (" + a.arquivo + ")" if a.arquivo else "",
-                     "Agora troque no código o marcador data-midia=\"%s\" pelo arquivo e marque como aplicado." % sid if status == "gerado" else ""))
-    tipos = {s.get("tipo", "video") for s in slots}
-    geradores = ordenar([i for i in d["itens"] if i["categoria"] == "geracao-ia" and tipos & set(i["tags"])])
-    if a.json:
-        return print(json.dumps({"slots": slots, "geradores": geradores, "regras": d["midia"]}, ensure_ascii=False, indent=2))
-    if not slots:
-        return print("Nenhuma mídia planejada. Campos de cada item em 'midia' no briefing: %s\n%s" % (d["midia"]["campos"], d["midia"]["marcador"]))
-    for st in STATUS_MIDIA:
-        grupo = [s for s in slots if s.get("status", "planejado") == st]
-        if grupo:
-            print("\n## %s (%d)" % (st, len(grupo)))
-        for s in grupo:
-            print("- %s — seção %s, %s, %s%s\n  prompt: %s" % (s.get("id"), s.get("secao", "?"), s.get("tipo", "video"), s.get("formato", "formato ?"),
-                  " → " + s["arquivo"] if s.get("arquivo") else "", s.get("prompt") or "(falta escrever o prompt)"))
-    if geradores:
-        print("\nGeradores no catálogo (cole o prompt e salve o arquivo na pasta do projeto):\n" + "\n".join(linha(i) for i in geradores))
-
-
-def cmd_entrevista(a, d):
-    b = ler_briefing(a.briefing)
-    falta = pendentes(d, b, trilha_de(d, b, a.trilha))
-    if a.json:
-        return print(json.dumps(falta, ensure_ascii=False, indent=2))
-    if not falta:
-        return print("Briefing completo. Siga com: python kitweb.py guia --briefing %s" % a.briefing)
-    obrig = sum(q["obrigatoria"] for q in falta)
-    print("Faltam %d resposta(s), %d obrigatória(s). Pergunte uma por vez, nesta ordem, e grave no briefing:\n" % (len(falta), obrig))
-    for q in falta:
-        extra = "".join("\n    %s: %s" % (r, q[k]) for k, r in (("por_que", "por quê"), ("exemplo", "ex.")) if q.get(k))
-        print("- [%s] %s: %s (%s)%s" % ("obrigatória" if q["obrigatoria"] else "opcional", q["id"], q["pergunta"], q["situacao"], extra))
-    if any(q["id"] == "referencias" for q in falta):
-        tipo = plano(b.get("tipo", ""))
-        refs = [i for i in d["itens"] if i["categoria"] == "referencia"]
-        print("\nPara ajudar com referências, ofereça:\n" + "\n".join(linha(i) for i in (por_tags(refs, [tipo, "landing"], 4) or refs[:4])))
-
-
-def cmd_categorias(a, d):
-    for cat, desc in d["categorias"].items():
-        print("%-12s %3d  %s" % (cat, sum(i["categoria"] == cat for i in d["itens"]), desc))
-
-
-def cmd_secoes(a, d):
-    for s, tags in d["secoes"].items():
-        print("%-12s %s" % (s, ", ".join(tags)))
-
-
-def lista(texto):
-    return [plano(t).strip() for t in (texto or "").split(",") if t.strip()]
-
-
-def cmd_adicionar(a, d):
-    if a.categoria not in d["categorias"]:
-        sys.exit("Categoria inválida. Opções: " + ", ".join(d["categorias"]))
-    if a.acesso not in ACESSOS:
-        sys.exit("Acesso inválido. Opções: " + ", ".join(sorted(ACESSOS)))
-    if not re.match(r"^https?://", a.url):
-        sys.exit("URL precisa começar com http(s)://")
-    url = a.url.rstrip("/").casefold()
-    for i in d["itens"]:
-        if i["id"] == a.id or i["url"].rstrip("/").casefold() == url:
-            sys.exit("Já existe: %s (%s). Edite o catalogo.json se quiser mudar." % (i["nome"], i["id"]))
-    item = {"id": a.id, "nome": a.nome, "url": a.url, "categoria": a.categoria, "stack": lista(a.stack) or ["qualquer"],
-            "acesso": a.acesso, "licenca": a.licenca, "tags": lista(a.tags), "resumo": a.resumo, "cuidado": a.cuidado,
-            "em_uso": False, "adicionado": date.today().isoformat()}
-    d["itens"].append(item)
-    salvar(d)
-    print("Adicionado:\n" + linha(item))
-
-
-def responde(url):
-    pedido = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 kitweb-checar"})
-    try:
-        with urllib.request.urlopen(pedido, timeout=15) as r:
-            return url, r.status
-    except Exception as e:  # noqa: BLE001 — só relatório
-        return url, getattr(e, "code", None) or type(e).__name__
-
-
-def cmd_checar(a, d):
+    aviso = "\n  ! " + i["cuidado"] if i.get("cuidado") else ""
+    if i["acesso"] in ("pago", "gratis+pro", "freemium"):
+        aviso += "\n  ! Parte paga: só referência; a ideia se recria do zero, sem abrir o código."
+    return "lib:%s — %s | %s | %s\n  %s\n  %s%s" % (i["id"], i["nome"], i["acesso"], i["licenca"], i["url"], i.get("resumo", ""), aviso)
+
+
+def cmd_referencias(a):
+    d = catalogo()
+    if a.ver:
+        return print(linha(next((i for i in d["itens"] if i["id"] == a.ver), None) or sys.exit("Não existe: " + a.ver)))
+    busca = acervo.partes(" ".join(a.termos))
+    if not busca:
+        for c, desc in d["categorias"].items():
+            print("%s: %s\n  %s" % (c, desc, ", ".join(i["id"] for i in d["itens"] if i["categoria"] == c)))
+        return
+    nota = lambda i: len(busca & acervo.partes(" ".join([i["id"], i["nome"], i["categoria"], i.get("resumo", "")] + i["tags"])))
+    for i in sorted((i for i in d["itens"] if nota(i)), key=nota, reverse=True)[:10]:
+        print(linha(i))
+
+
+def cmd_adicionar(a):
+    d = catalogo()
+    if a.categoria not in d["categorias"] or a.acesso not in ACESSOS or not re.match(r"^https?://", a.url):
+        sys.exit("Categoria (%s), acesso (%s) ou URL inválidos." % (", ".join(d["categorias"]), ", ".join(ACESSOS)))
+    if any(i["id"] == a.id or i["url"].rstrip("/").lower() == a.url.rstrip("/").lower() for i in d["itens"]):
+        sys.exit("Já existe.")
+    lista = lambda t: [x.strip() for x in t.split(",") if x.strip()]
+    d["itens"].append({"id": a.id, "nome": a.nome, "url": a.url, "categoria": a.categoria, "stack": lista(a.stack) or ["qualquer"], "acesso": a.acesso,
+                       "licenca": a.licenca, "tags": lista(a.tags), "resumo": a.resumo, "cuidado": a.cuidado, "adicionado": date.today().isoformat()})
+    CATALOGO.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(linha(d["itens"][-1]))
+
+
+# ── manutenção ─────────────────────────────────────────
+def cmd_manter(a):
+    acervo.atualizar()
+    for nome, s in json.loads(direcao.ler(KIT / "skills.json")).items():
+        try:
+            nova = json.loads(baixar("https://api.github.com/repos/%s/releases/latest" % s["repo"]))["tag_name"]
+        except (OSError, KeyError):
+            continue
+        # não troca sozinho: é texto de terceiros que vira instrução; leia o que mudou e troque versão e commit
+        print("%s %s%s" % (nome, s["versao"], "" if nova == s["versao"] else "  -> saiu " + nova))
+
+    def responde(u):
+        try:
+            return u, urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=15).status
+        except Exception as e:  # noqa: BLE001 — só relatório; 403 costuma ser bloqueio de robô
+            return u, getattr(e, "code", type(e).__name__)
     with ThreadPoolExecutor(8) as pool:
-        resultados = list(pool.map(responde, [i["url"] for i in d["itens"]]))
-    ruins = [(u, s) for u, s in resultados if not (isinstance(s, int) and 200 <= s < 300)]
-    # ponytail: 403 costuma ser bloqueio de robô (Cloudflare), não site morto; confira no navegador antes de remover
-    for u, s in ruins:
-        print("%s  %s" % (s, u))
-    print("%d de %d responderam." %(len(resultados) - len(ruins), len(resultados)))
+        for u, r in pool.map(responde, [i["url"] for i in catalogo()["itens"]]):
+            if r != 200:
+                print(r, u)
 
 
-def cmd_teste(a, d):
+def cmd_teste(a):
+    d, docs = catalogo(), direcao.dados("docs.json")
     ids = [i["id"] for i in d["itens"]]
-    assert len(ids) == len(set(ids)), "id repetido"
-    for i in d["itens"]:
-        assert i["categoria"] in d["categorias"], i["id"]
-        assert i["acesso"] in ACESSOS, i["id"]
-        assert i["url"].startswith("http"), i["id"]
-    for e in d["etapas"]:
-        assert all(c in d["categorias"] for c in e["categorias"]), e["titulo"]
-        assert e.get("trilhas") and set(e["trilhas"]) <= set(TRILHAS), e["titulo"]
-    assert set(d["trilha_do_tipo"]) == set(d["tipos"]), "tipo sem trilha"
-    assert trilha_de(d, {"tipo": "dashboard"}) == "software" and trilha_de(d, {"tipo": "landing"}) == "site"
-    assert trilha_de(d, {"tipo": "landing", "trilha": "software"}) == "software"
-    assert not any(e.get("conceito") for e in da_trilha(d["etapas"], "software"))
-    assert not any(e.get("telas") for e in da_trilha(d["etapas"], "site"))
-    assert any(q["id"] == "usuarios" for q in pendentes(d, {"tipo": "sistema"}))
-    assert not any(q["id"] == "usuarios" for q in pendentes(d, {"tipo": "landing"}))
-    assert sem_telas({}) == ["telas"] and sem_telas({"telas": {"Chamados": {"objetivo": "a", "acoes": "b"}}}) == ["Chamados (estados)"]
-    assert sem_direcao({"direcao_arte": {"geral": {"tokens": "x"}}}, por_secao=False) == []
-    assert sem_direcao({"direcao_arte": {"geral": {"tokens": "", "modo": ""}}}, por_secao=False) == ["geral"]
-    base = filtrar(d["itens"], "react")
-    achados = [i for i in base if pontuar(i, termos("fundo background hero")) > 0]
-    assert achados, "busca sem resultado"
-    assert all("react" in i["stack"] or "qualquer" in i["stack"] for i in base)
-    assert por_tags(d["itens"], d["secoes"]["hero"], 5), "seção hero vazia"
-    assert plano("Animação") == "animacao"
-    assert all(s in d["secoes"] for t in d["tipos"].values() for s in t), "tipo com seção inexistente"
-    assert len(pendentes(d, {})) == len(da_trilha(d["entrevista"], "site"))
-    b = {"tipo": "institucional", "stack": "React + Vite", "aceita_pago": "nao", "efeitos": "calmo",
-         "referencias": [{"url": "https://a", "olhar": "x"}] * 3}
-    stack, gratis, secoes, calmo = contexto(argparse.Namespace(stack=None, gratis=False), d, b)
-    assert (stack, gratis, calmo) == ("react", True, True) and secoes == d["tipos"]["institucional"]
-    assert not any(q["id"] == "referencias" for q in pendentes(d, b))
-    assert sem_direcao({}) == ["geral", "secoes"]
-    assert sem_direcao({"direcao_arte": {"geral": {"paleta": "x"}, "secoes": {"Hero": {"fundo": "a", "elemento": "b", "passagem": "c"}}}}) == ["Hero (microinteracoes)"]
-    assert sem_conceito({}, ["hero"]) == ["metafora"]
-    assert sem_conceito({"conceito": {"metafora": "gravidade", "secoes": {"Hero": "o centro aparece"}}}, ["hero", "cards"]) == ["cards"]
-    assert len(sem_estudo(b)) == 3 and not sem_estudo({"referencias": [{"url": "x", "estudo": "hero com objeto central"}]})
-    assert not contexto(argparse.Namespace(stack=None, gratis=False), d, {"aceita_pago": "Sim (uso próprio)"})[1]
-    assert not any(INTENSOS & set(i["tags"]) for i in escolher_secao(d, d["itens"], "hero", 10, True))
-    for t in TRILHAS:
-        etapas_t = da_trilha(d["etapas"], t)
-        assert etapas_t[0].get("fundamentos"), "fundamentos têm que ser a 1ª etapa de " + t
-        assert any(e["titulo"].startswith("Checklist de UX") for e in etapas_t), "falta checklist em " + t
-        assert fundamentos(d, t) and all(g["regras"] for g in fundamentos(d, t))
-    assert not any(g["grupo"].startswith("Conversão") for g in fundamentos(d, "software"))
-    assert any(i["categoria"] == "ux-base" for i in d["itens"])
-    for t in TRILHAS:
-        falta = sem_ux(d, {}, t)
-        assert "ux-heuristics" in falta and "accessibility-review" in falta, t
-        assert not sem_ux(d, {"ux_aplicado": dict.fromkeys(falta, "ok")}, t)
-    assert "seo-audit" in sem_ux(d, {}, "site") and "seo-audit" not in sem_ux(d, {}, "software")
-    pago = next(i for i in d["itens"] if i["acesso"] == "pago" and i["categoria"] == "componentes")
-    assert recriavel(pago) and "recriar " + pago["id"] in linha(pago)
-    assert not any(recriavel(i) for i in d["itens"] if i["categoria"] in ("servico", "ux-base", "referencia"))
-    assert d["recriar"]["passos"] and d["recriar"]["skills"]
-    print("ok: %d itens, %d categorias, %d seções" % (len(ids), len(d["categorias"]), len(d["secoes"])))
+    assert len(ids) == len(set(ids)) and all(i["categoria"] in d["categorias"] and i["acesso"] in ACESSOS for i in d["itens"])
+    assert acervo.buscar("grafico area")[0]["id"] == "bklit/area-chart"
+    fonte = "".join(p.read_text(encoding="utf-8") for p in pasta_kit().glob("*.tsx"))
+    for peca in re.findall(r"[A-Z]\w+", " ".join(direcao.CAMPOS.values())):
+        assert re.search(r"export function %s\b" % peca, fonte), "a trava manda usar %s, que não existe" % peca
+    assert all(len(p) == 4 for c in docs.values() for p in c["props"])
+    assert all(len(s["commit"]) == 40 for s in json.loads(direcao.ler(KIT / "skills.json")).values())
+    direcao.teste()
+    print("ok: %d componentes, %d no acervo, %d referências" % (len(docs), len(acervo.ler()["itens"]), len(ids)))
 
 
 def main():
-    for s in (sys.stdout, sys.stderr):
-        try:
-            s.reconfigure(encoding="utf-8")
-        except AttributeError:
-            pass
-    p = argparse.ArgumentParser(description="Kit Web: catálogo e guia para projetos web.")
+    sys.stdout.reconfigure(encoding="utf-8")
+    p = argparse.ArgumentParser(description="Kit Web: direção, componentes e referências.")
     sub = p.add_subparsers(dest="cmd", required=True)
-
-    def filtros(sp, n=8):
-        sp.add_argument("--stack")
-        sp.add_argument("--categoria")
-        sp.add_argument("--gratis", action="store_true", help="só grátis ou com parte grátis")
-        sp.add_argument("--n", type=int, default=n)
-        sp.add_argument("--json", action="store_true")
-
-    filtros(b := sub.add_parser("buscar"))
-    b.add_argument("termos", nargs="+")
-    filtros(sub.add_parser("listar"), 999)
-    v = sub.add_parser("ver")
-    v.add_argument("id")
-    v.add_argument("--json", action="store_true")
-    filtros(g := sub.add_parser("guia"), 4)
-    g.add_argument("--secao")
-    g.add_argument("--briefing", help="arquivo JSON do projeto (crie com `briefing`)")
-    g.add_argument("--trilha", choices=TRILHAS, help="site ou software (padrão: do briefing ou do tipo)")
-    br = sub.add_parser("briefing")
-    br.add_argument("arquivo")
-    br.add_argument("--trilha", choices=TRILHAS, default="site")
-    md = sub.add_parser("midia")
-    md.add_argument("--briefing", required=True)
-    md.add_argument("--marcar", nargs=2, metavar=("ID", "STATUS"))
-    md.add_argument("--arquivo")
-    md.add_argument("--json", action="store_true")
-    en = sub.add_parser("entrevista")
-    en.add_argument("--briefing", help="sem arquivo, lista todas as perguntas")
-    en.add_argument("--trilha", choices=TRILHAS)
-    en.add_argument("--json", action="store_true")
-    ux = sub.add_parser("ux", help="fundamentos de UX/UI: o piso de todo projeto")
-    ux.add_argument("--trilha", choices=TRILHAS)
-    ux.add_argument("--json", action="store_true")
-    rc = sub.add_parser("recriar", help="recriar limpo um componente pago, usando-o só de referência")
-    rc.add_argument("id", nargs="?")
-    rc.add_argument("--json", action="store_true")
-    sub.add_parser("categorias")
-    sub.add_parser("secoes")
-    ad = sub.add_parser("adicionar")
-    for campo in ("id", "nome", "url", "categoria"):
-        ad.add_argument("--" + campo, required=True)
-    ad.add_argument("--stack", default="")
-    ad.add_argument("--acesso", default="conferir")
-    ad.add_argument("--licenca", default="conferir")
-    ad.add_argument("--tags", default="")
-    ad.add_argument("--resumo", default="")
-    ad.add_argument("--cuidado", default="")
-    sub.add_parser("checar")
+    s = sub.add_parser("instalar")
+    s.add_argument("pasta")
+    s.add_argument("--site", action="store_true", help="site de empresa: instala também a Taste")
+    s.add_argument("--so-gancho", action="store_true", help="pasta que hospeda vários projetos")
+    sub.add_parser("estado").add_argument("pasta", nargs="?", default=".")
+    s = sub.add_parser("buscar")
+    s.add_argument("termos", nargs="+")
+    s.add_argument("--n", type=int, default=10)
+    s = sub.add_parser("componentes")
+    s.add_argument("--ver", metavar="ID")
+    s.add_argument("--copiar", metavar="PASTA")
+    s = sub.add_parser("referencias")
+    s.add_argument("termos", nargs="*")
+    s.add_argument("--ver", metavar="ID")
+    s = sub.add_parser("adicionar")
+    for c in ("id", "nome", "url", "categoria"):
+        s.add_argument("--" + c, required=True)
+    for c, v in (("stack", ""), ("acesso", "conferir"), ("licenca", "conferir"), ("tags", ""), ("resumo", ""), ("cuidado", "")):
+        s.add_argument("--" + c, default=v)
+    sub.add_parser("manter")
     sub.add_parser("teste")
     a = p.parse_args()
-    if getattr(a, "stack", None):
-        a.stack = plano(a.stack)
-    globals()["cmd_" + a.cmd](a, carregar())
+    globals()["cmd_" + a.cmd](a)
 
 
 if __name__ == "__main__":

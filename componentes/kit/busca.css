@@ -1,0 +1,15 @@
+.kw-busca { position: relative; }
+.kw-busca-lupa { margin-left: 14px; width: 18px; height: 18px; }
+.kw-busca .kw-entrada { padding-left: 8px; }
+.kw-busca svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kw-busca-lista {
+  position: absolute; z-index: 50; top: calc(100% + 6px); left: 0; right: 0; max-height: 260px; overflow-y: auto; margin: 0; padding: 6px; list-style: none;
+  border-radius: 16px; animation: kw-abrir 0.22s var(--kw-mola); transform-origin: top;
+}
+.kw-busca-op { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 15px; cursor: pointer; }
+.kw-busca-op span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kw-busca-op svg { width: 16px; height: 16px; flex: none; }
+.kw-busca-ativa { background: color-mix(in srgb, var(--kw-acento) 14%, transparent); }
+.kw-busca-novo { color: var(--kw-acento); font-weight: 600; }
+.kw-busca-ok { color: var(--kw-acento); }
+.kw-busca-vazio { padding: 12px; font-size: 14px; color: var(--kw-texto-2); text-align: center; }
