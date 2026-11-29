@@ -144,7 +144,11 @@ def preparar_front(pasta):
         return "%s não encontrado para instalar as dependências" % ger
     cmd = [exe, "add" if ger != "npm" and faltam else "install"] + faltam + (["--no-fund", "--no-audit"] if ger == "npm" else [])
     print("Front: %s" % " ".join([ger] + cmd[1:]), flush=True)
-    if subprocess.run(cmd, cwd=raiz).returncode:
+    ok = subprocess.run(cmd, cwd=raiz).returncode == 0
+    if not ok and ger == "npm":  # cache do npm apontando para disco que não existe: tenta com um cache próprio
+        print("Front: tentando de novo com outro cache", flush=True)
+        ok = subprocess.run(cmd + ["--cache", str(CACHE / "npm")], cwd=raiz).returncode == 0
+    if not ok:
         return "`%s install` falhou em %s" % (ger, raiz)
 
 
